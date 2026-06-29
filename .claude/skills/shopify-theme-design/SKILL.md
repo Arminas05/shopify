@@ -5,11 +5,16 @@ description: Tracks design decisions, conventions, and progress for the Effortle
 
 # Shopify Theme & Product Design — Effortless Kitchen Co
 
-This repo has no theme code in it. All storefront design and product
-work happens through the **Shopify MCP tools** (`mcp__Shopify__*`)
-against the live store — there is nothing to build/launch/screenshot
-locally. This skill is a knowledge log, not a run-skill: read it before
-starting design/product work, and append to it after finishing.
+This repo now contains real Shopify Online Store 2.0 theme code
+(`layout/`, `sections/`, `templates/`, `snippets/`, `config/`) for the
+high-conversion homepage redesign, in addition to using **Shopify MCP
+tools** (`mcp__Shopify__*`) for product/collection management against
+the live store. This skill is a knowledge log: read it before starting
+design/product work, and append to it after finishing.
+
+To go live: connect this GitHub repo as a theme in Shopify Admin
+(Online Store → Themes → Add theme → Connect from GitHub), or use
+Shopify CLI (`shopify theme push`) pointed at this repo.
 
 ## Store facts (verified via `get-shop-info`)
 
@@ -85,9 +90,37 @@ theme editor, or pull theme code into repo for code-based execution.
 - Hero (16:9, lazy susan/marble counter): https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140427_385a4420-e1f0-4888-954d-dc0e8923e1f3.png
 - Lifestyle (4:3, hanging basket/linens): https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140814_0a5f0688-117f-4a4c-b338-7ac0ffe1c28b.png
 
+## Theme code (built this session)
+
+Built as a full Online Store 2.0 theme so it can be connected directly
+via Shopify's GitHub theme integration:
+
+- `layout/theme.liquid` — base layout, CSS variables for the sage/cream/wood/charcoal palette
+- `sections/hero-banner.liquid` — full-bleed hero, defaults to generated hero image
+- `sections/trust-bar.liquid` — shipping/guarantee/social-count icons (block-based)
+- `sections/featured-collection.liquid` — product grid, pick a collection in theme editor
+- `sections/problem-solution.liquid` — story block, defaults to generated lifestyle image
+- `sections/social-proof.liquid` — review cards (block-based, 3 sample reviews seeded)
+- `sections/bundle-upsell.liquid` — "The Complete Reset" banner, pick a product/bundle in theme editor
+- `sections/faq-accordion.liquid` — block-based FAQ (3 sample Qs seeded)
+- `snippets/sticky-add-to-cart.liquid` — mobile sticky CTA, render manually in a product template
+- `templates/index.json` — assembles all sections above into the homepage
+- `config/settings_schema.json` — theme info + color settings
+
+All section settings are editable in Shopify's theme editor after
+connecting — images, copy, collection/product pickers are exposed via
+schema, not hardcoded (defaults point at the Higgsfield-generated URLs
+above until real photography/images are uploaded).
+
 ## Open questions / pending decisions
 
-- Full visual redesign scope not yet defined (no theme code access
-  via MCP — needs Shopify Admin or theme-pull-in-repo route).
+- Theme not yet connected/published in Shopify Admin — user to connect
+  via GitHub integration or Shopify CLI.
+- `featured_collection` section needs a real collection selected in
+  the theme editor (no default collection set).
+- `bundle_upsell` section needs a product selected (suggest reactivating
+  one of the archived bundles — ask before reactivating).
+- Sticky add-to-cart snippet not yet wired into a product template
+  (needs `{% render 'sticky-add-to-cart', product: product %}` added
+  to whichever product template is in use).
 - New product concept not yet chosen (research phase, per user).
-- Which archived bundle (if any) to reactivate for the upsell section.

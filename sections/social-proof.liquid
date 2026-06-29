@@ -1,0 +1,53 @@
+<div class="ek-social-proof ek-container">
+  {% if section.settings.heading != blank %}
+    <h2 class="ek-social-proof__heading">{{ section.settings.heading }}</h2>
+  {% endif %}
+  <div class="ek-social-proof__grid">
+    {% for block in section.blocks %}
+      <div class="ek-social-proof__card">
+        <div class="ek-social-proof__stars">{% for i in (1..5) %}★{% endfor %}</div>
+        <p class="ek-social-proof__quote">“{{ block.settings.quote }}”</p>
+        <p class="ek-social-proof__author">— {{ block.settings.author }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .ek-social-proof{padding:64px 24px;}
+  .ek-social-proof__heading{text-align:center;font-size:30px;margin:0 0 36px;}
+  .ek-social-proof__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+  .ek-social-proof__card{background:#fff;border:1px solid #e7e1d4;border-radius:6px;padding:28px;}
+  .ek-social-proof__stars{color:var(--ek-wood);letter-spacing:2px;margin-bottom:12px;}
+  .ek-social-proof__quote{font-style:italic;line-height:1.6;margin:0 0 14px;}
+  .ek-social-proof__author{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#777;margin:0;}
+</style>
+
+{% schema %}
+{
+  "name": "Social Proof",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by 12,000+ Homes" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Finally my pantry looks like it belongs in a magazine. Installed in five minutes, no tools." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Maria T." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

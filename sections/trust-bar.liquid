@@ -1,0 +1,44 @@
+<div class="ek-trust-bar">
+  <div class="ek-container ek-trust-bar__row">
+    {% for block in section.blocks %}
+      <div class="ek-trust-bar__item">
+        <span class="ek-trust-bar__icon">{{ block.settings.icon }}</span>
+        <span>{{ block.settings.label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .ek-trust-bar{background:#fff;border-top:1px solid #e7e1d4;border-bottom:1px solid #e7e1d4;padding:18px 0;}
+  .ek-trust-bar__row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#4a4a45;}
+  .ek-trust-bar__item{display:flex;align-items:center;gap:8px;}
+  .ek-trust-bar__icon{font-size:16px;}
+</style>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "✓" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Free Shipping" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "✓", "label": "Free Shipping Over $35" } },
+        { "type": "item", "settings": { "icon": "♻", "label": "30-Day Guarantee" } },
+        { "type": "item", "settings": { "icon": "★", "label": "12,000+ Happy Homes" } },
+        { "type": "item", "settings": { "icon": "🔧", "label": "No-Drill Install" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

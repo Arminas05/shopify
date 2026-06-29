@@ -1,0 +1,16 @@
+{% comment %} Include in product templates: {% render 'sticky-add-to-cart', product: product %} {% endcomment %}
+<div class="ek-sticky-cta">
+  <div class="ek-sticky-cta__info">
+    <span class="ek-sticky-cta__title">{{ product.title }}</span>
+    <span class="ek-sticky-cta__price">{{ product.price | money }}</span>
+  </div>
+  <button type="submit" form="product-form-{{ product.id }}" class="ek-btn">Add to Cart</button>
+</div>
+
+<style>
+  .ek-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:#fff;border-top:1px solid #e7e1d4;padding:12px 20px;align-items:center;justify-content:space-between;box-shadow:0 -4px 12px rgba(0,0,0,.08);}
+  @media (max-width:768px){ .ek-sticky-cta{display:flex;} }
+  .ek-sticky-cta__title{display:block;font-size:13px;font-family:Helvetica,Arial,sans-serif;}
+  .ek-sticky-cta__price{display:block;font-weight:bold;color:var(--ek-wood);}
+  .ek-sticky-cta .ek-btn{padding:10px 22px;font-size:13px;}
+</style>

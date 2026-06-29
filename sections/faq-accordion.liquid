@@ -1,0 +1,50 @@
+<div class="ek-faq ek-container">
+  {% if section.settings.heading != blank %}
+    <h2 class="ek-faq__heading">{{ section.settings.heading }}</h2>
+  {% endif %}
+  <div class="ek-faq__list">
+    {% for block in section.blocks %}
+      <details class="ek-faq__item">
+        <summary>{{ block.settings.question }}</summary>
+        <p>{{ block.settings.answer }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .ek-faq{padding:64px 24px;max-width:760px;}
+  .ek-faq__heading{text-align:center;font-size:30px;margin:0 0 32px;}
+  .ek-faq__item{border-bottom:1px solid #e7e1d4;padding:18px 0;}
+  .ek-faq__item summary{cursor:pointer;font-weight:bold;font-family:Helvetica,Arial,sans-serif;}
+  .ek-faq__item p{margin:12px 0 0;line-height:1.6;color:#4a4a45;}
+</style>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, Answered" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Will this damage my cabinets or walls?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "No — every product is designed for no-drill, renter-friendly installation." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Will this damage my cabinets or walls?", "answer": "No — every product is designed for no-drill, renter-friendly installation." } },
+        { "type": "faq", "settings": { "question": "What's your return policy?", "answer": "30-day money-back guarantee on every order." } },
+        { "type": "faq", "settings": { "question": "How long does shipping take?", "answer": "Orders ship within 1-2 business days and arrive in 5-8 business days." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

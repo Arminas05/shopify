@@ -1,0 +1,33 @@
+<div class="ek-problem-solution ek-container">
+  <div class="ek-problem-solution__media">
+    {% if section.settings.image %}
+      <img src="{{ section.settings.image | image_url: width: 900 }}" alt="" loading="lazy">
+    {% else %}
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140814_0a5f0688-117f-4a4c-b338-7ac0ffe1c28b.png" alt="" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="ek-problem-solution__copy">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.body }}</p>
+  </div>
+</div>
+
+<style>
+  .ek-problem-solution{padding:64px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .ek-problem-solution__media img{width:100%;border-radius:4px;display:block;}
+  .ek-problem-solution__copy h2{font-size:30px;margin:0 0 18px;}
+  .ek-problem-solution__copy p{font-size:16px;line-height:1.7;color:#4a4a45;}
+  @media (max-width:768px){ .ek-problem-solution{grid-template-columns:1fr;} }
+</style>
+
+{% schema %}
+{
+  "name": "Problem / Solution",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From Cluttered to Calm" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Every drawer dump and overcrowded cabinet has the same fix: a system that actually fits your space. Our pieces are designed disappear into your kitchen — no drilling, no clutter, just order." }
+  ],
+  "presets": [{ "name": "Problem / Solution" }]
+}
+{% endschema %}
