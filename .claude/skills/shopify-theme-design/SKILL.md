@@ -80,6 +80,11 @@ Execution path: this is a spec + asset package, not a live deploy —
 no MCP tool can edit theme sections/layout. Hand off to Shopify Admin
 theme editor, or pull theme code into repo for code-based execution.
 
+## Generated assets
+
+- Hero (16:9, lazy susan/marble counter): https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140427_385a4420-e1f0-4888-954d-dc0e8923e1f3.png
+- Lifestyle (4:3, hanging basket/linens): https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140814_0a5f0688-117f-4a4c-b338-7ac0ffe1c28b.png
+
 ## Open questions / pending decisions
 
 - Full visual redesign scope not yet defined (no theme code access
