@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": { "type": "about-us" },
+    "social_proof": {
+      "type": "social-proof",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "quote": "Finally my pantry looks like it belongs in a magazine. Installed in five minutes, no tools.", "author": "Maria T." } },
+        "r2": { "type": "review", "settings": { "quote": "Sturdy, beautiful, and my cabinets actually close now.", "author": "James R." } }
+      },
+      "block_order": ["r1", "r2"]
+    }
+  },
+  "order": ["main", "social_proof"]
+}

@@ -1,0 +1,66 @@
+<div class="ek-cart ek-container">
+  <h1 class="ek-cart__heading">Your Cart</h1>
+
+  {% if cart.item_count == 0 %}
+    <p class="ek-cart__empty">Your cart is empty.</p>
+    <a href="/collections/all" class="ek-btn">Continue Shopping</a>
+  {% else %}
+    {% form 'cart', cart %}
+      <table class="ek-cart__table">
+        <thead>
+          <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr>
+              <td class="ek-cart__product">
+                {% if item.image %}<img src="{{ item.image | image_url: width: 120 }}" alt="">{% endif %}
+                <div>
+                  <p class="ek-cart__product-title">{{ item.product.title }}</p>
+                  {% unless item.variant.title == 'Default Title' %}
+                    <p class="ek-cart__product-variant">{{ item.variant.title }}</p>
+                  {% endunless %}
+                </div>
+              </td>
+              <td>{{ item.price | money }}</td>
+              <td>
+                <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="ek-cart__qty">
+              </td>
+              <td>{{ item.line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="ek-cart__summary">
+        <p class="ek-cart__subtotal">Subtotal: <strong>{{ cart.total_price | money }}</strong></p>
+        <p class="ek-cart__note">Shipping and taxes calculated at checkout.</p>
+        <button type="submit" name="update" class="ek-btn ek-cart__update">Update Cart</button>
+        <button type="submit" name="checkout" class="ek-btn ek-cart__checkout">Checkout</button>
+      </div>
+    {% endform %}
+  {% endif %}
+</div>
+
+<style>
+  .ek-cart{padding:48px 24px;}
+  .ek-cart__heading{font-size:30px;margin:0 0 28px;}
+  .ek-cart__empty{margin-bottom:20px;}
+  .ek-cart__table{width:100%;border-collapse:collapse;margin-bottom:32px;}
+  .ek-cart__table th{text-align:left;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;color:#777;border-bottom:1px solid #e7e1d4;padding-bottom:10px;}
+  .ek-cart__table td{padding:16px 0;border-bottom:1px solid #f0ece2;vertical-align:middle;}
+  .ek-cart__product{display:flex;align-items:center;gap:14px;}
+  .ek-cart__product img{width:64px;height:64px;object-fit:cover;border-radius:4px;}
+  .ek-cart__product-title{margin:0;font-weight:bold;}
+  .ek-cart__product-variant{margin:2px 0 0;font-size:13px;color:#777;}
+  .ek-cart__qty{width:60px;padding:6px;border:1px solid #e7e1d4;border-radius:4px;}
+  .ek-cart__summary{text-align:right;}
+  .ek-cart__subtotal{font-size:18px;}
+  .ek-cart__note{font-size:13px;color:#777;margin-bottom:18px;}
+  .ek-cart__update{background:transparent;color:var(--ek-charcoal);border:1px solid var(--ek-charcoal);margin-right:12px;}
+  .ek-cart__update,.ek-cart__checkout{cursor:pointer;}
+</style>
+
+{% schema %}
+{ "name": "Main Cart", "settings": [] }
+{% endschema %}

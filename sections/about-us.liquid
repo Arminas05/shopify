@@ -1,0 +1,27 @@
+<div class="ek-about ek-container">
+  <h1 class="ek-about__heading">{{ section.settings.heading }}</h1>
+  {% if section.settings.image %}
+    <img class="ek-about__image" src="{{ section.settings.image | image_url: width: 1200 }}" alt="">
+  {% endif %}
+  <div class="ek-about__body">{{ section.settings.body }}</div>
+</div>
+
+<style>
+  .ek-about{padding:56px 24px;max-width:760px;}
+  .ek-about__heading{font-size:34px;margin:0 0 24px;}
+  .ek-about__image{width:100%;border-radius:6px;margin-bottom:28px;}
+  .ek-about__body{line-height:1.8;font-size:16px;}
+  .ek-about__body p{margin:0 0 18px;}
+</style>
+
+{% schema %}
+{
+  "name": "About Us",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Story" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Effortless Kitchen Co was founded on a simple idea: organizing your home shouldn't require drilling holes, hiring help, or spending a weekend you don't have. We design renter-friendly, no-drill kitchen organization that looks as good as it works — so your space feels calm the moment you walk in.</p><p>Every product we sell is tested in real kitchens, by real people who were tired of digging through cluttered cabinets. We're a small team obsessed with the details that make a house feel like home.</p>" }
+  ],
+  "presets": [{ "name": "About Us" }]
+}
+{% endschema %}

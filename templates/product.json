@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "trust_bar": {
+      "type": "trust-bar",
+      "blocks": {
+        "shipping": { "type": "item", "settings": { "icon": "✓", "label": "Free Shipping Over $35" } },
+        "guarantee": { "type": "item", "settings": { "icon": "♻", "label": "30-Day Guarantee" } },
+        "homes": { "type": "item", "settings": { "icon": "★", "label": "12,000+ Happy Homes" } },
+        "install": { "type": "item", "settings": { "icon": "🔧", "label": "No-Drill Install" } }
+      },
+      "block_order": ["shipping", "guarantee", "homes", "install"]
+    },
+    "faq": { "type": "faq-accordion" }
+  },
+  "order": ["main", "trust_bar", "faq"]
+}
