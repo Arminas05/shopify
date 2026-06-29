@@ -50,8 +50,39 @@ not narration.
   new product. User wants full research before any execution — no
   product/design changes made yet.
 
+- 2026-06-29: User requested high-end, high-conversion homepage theme.
+  Chose direction: warm minimalist palette (sage/cream/wood) over
+  monochrome or luxury-neutral. Drafted full page spec (hero, trust
+  bar, featured collection grid, problem→solution block, social proof
+  carousel, bundle upsell, FAQ accordion, sticky mobile CTA). Started
+  generating hero/lifestyle imagery via Higgsfield
+  (marketing_studio_image model, 16:9 hero + 4:3 lifestyle shot).
+  Note: Higgsfield free plan caps at 1 concurrent job — queue
+  sequentially, don't batch generate calls.
+
+## Page spec (current draft)
+
+Positioning: shift from "budget organizer" to "premium effortless
+home" via photography/whitespace, not price changes.
+
+1. Hero — full-bleed lifestyle photo, minimal headline, single CTA.
+2. Trust bar — shipping / guarantee / customer count icons.
+3. Featured collection grid — 3-4 hero products, large photography.
+4. Problem → solution story block (clutter vs organized) — highest
+   expected conversion lift for this niche.
+5. Social proof carousel — photo reviews + star ratings.
+6. Bundle upsell — reactivate one archived bundle as "The Complete
+   Reset" with savings badge.
+7. FAQ accordion — shipping, materials, guarantee.
+8. Sticky add-to-cart bar on mobile product pages.
+
+Execution path: this is a spec + asset package, not a live deploy —
+no MCP tool can edit theme sections/layout. Hand off to Shopify Admin
+theme editor, or pull theme code into repo for code-based execution.
+
 ## Open questions / pending decisions
 
 - Full visual redesign scope not yet defined (no theme code access
   via MCP — needs Shopify Admin or theme-pull-in-repo route).
 - New product concept not yet chosen (research phase, per user).
+- Which archived bundle (if any) to reactivate for the upsell section.
