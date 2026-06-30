@@ -4,12 +4,12 @@
     "trust_bar": {
       "type": "trust-bar",
       "blocks": {
-        "shipping": { "type": "item", "settings": { "icon": "✓", "label": "Free Shipping Over $35" } },
+        "shipping": { "type": "item", "settings": { "icon": "✓", "label": "Free Shipping Over €35" } },
         "guarantee": { "type": "item", "settings": { "icon": "♻", "label": "30-Day Guarantee" } },
-        "homes": { "type": "item", "settings": { "icon": "★", "label": "12,000+ Happy Homes" } },
-        "install": { "type": "item", "settings": { "icon": "🔧", "label": "No-Drill Install" } }
+        "homes": { "type": "item", "settings": { "icon": "★", "label": "Loved by Thousands" } },
+        "ingredients": { "type": "item", "settings": { "icon": "🌿", "label": "Natural Ingredients" } }
       },
-      "block_order": ["shipping", "guarantee", "homes", "install"]
+      "block_order": ["shipping", "guarantee", "homes", "ingredients"]
     },
     "faq": { "type": "faq-accordion" }
   },

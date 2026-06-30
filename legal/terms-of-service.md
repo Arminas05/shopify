@@ -6,7 +6,7 @@ By using effortleskitchen.com and placing an order, you agree to these
 terms.
 
 ## Orders & Pricing
-All prices are listed in USD and exclude taxes/duties unless stated.
+All prices are listed in EUR and exclude taxes/duties unless stated.
 We reserve the right to refuse or cancel any order, including for
 pricing errors, suspected fraud, or stock unavailability.
 
@@ -22,8 +22,8 @@ Risk of loss passes to you upon delivery to the shipping carrier.
 See our Shipping & Refund Policy.
 
 ## Intellectual Property
-All site content (text, images, logos, design) is owned by Effortless
-Kitchen Co and may not be reproduced without permission.
+All site content (text, images, logos, design) is owned by Effortless Co
+and may not be reproduced without permission.
 
 ## Limitation of Liability
 To the maximum extent permitted by law, we are not liable for indirect,
@@ -40,7 +40,7 @@ These terms are governed by the laws of Lithuania, without prejudice to
 any mandatory consumer-protection laws of your country of residence.
 
 ## Contact
-[BUSINESS NAME], [BUSINESS ADDRESS], [SUPPORT EMAIL]
+Effortless Co, [BUSINESS ADDRESS], [SUPPORT EMAIL]
 
 ---
 **Note:** This is a starting draft, not legal advice. Have a lawyer

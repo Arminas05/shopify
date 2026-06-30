@@ -4,8 +4,8 @@
 
 ## Processing & Shipping
 Orders are processed within 1-2 business days and typically arrive in
-5-8 business days. Free shipping applies to orders over $35; orders
-under $35 incur a flat shipping fee of $[X].
+5-8 business days. Free shipping applies to orders over €35; orders
+under €35 incur a flat shipping fee of €3.99.
 
 ## Order Tracking
 You'll receive a tracking link by email once your order ships.
@@ -30,7 +30,7 @@ Contact us within 7 days of delivery with photos of the damage/issue
 and we'll arrange a free replacement or refund.
 
 ## Contact
-[BUSINESS NAME], [SUPPORT EMAIL]
+Effortless Co, [SUPPORT EMAIL]
 
 ---
 **Note:** This is a starting draft, not legal advice. Fill in the
