@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(*)",
+      "mcp__Shopify__search_products",
+      "mcp__Shopify__get-product",
+      "mcp__Shopify__create-product",
+      "mcp__Shopify__update-product",
+      "mcp__Shopify__bulk-update-product-status",
+      "mcp__Shopify__create-collection",
+      "mcp__Shopify__get-collection",
+      "mcp__Shopify__update-collection",
+      "mcp__Shopify__search_collections",
+      "mcp__Shopify__add-to-collection",
+      "mcp__Shopify__get-order",
+      "mcp__Shopify__list-orders",
+      "mcp__Shopify__list-customers",
+      "mcp__Shopify__get-inventory-levels",
+      "mcp__Shopify__set-inventory",
+      "mcp__Shopify__create-discount",
+      "mcp__Shopify__run-analytics-query",
+      "mcp__Shopify__graphql_query",
+      "mcp__Shopify__graphql_mutation",
+      "mcp__Shopify__graphql_schema",
+      "mcp__Shopify__get-shop-info",
+      "mcp__Shopify__switch-shop",
+      "mcp__Shopify__get-new-store-previews",
+      "mcp__Shopify__search_docs_chunks",
+      "mcp__Shopify__validate_graphql_codeblocks",
+      "mcp__github__push_files",
+      "mcp__github__create_or_update_file",
+      "mcp__github__get_file_contents",
+      "mcp__github__list_branches",
+      "mcp__github__create_branch",
+      "mcp__github__list_commits",
+      "mcp__github__get_commit",
+      "mcp__github__pull_request_read",
+      "mcp__github__list_pull_requests"
+    ]
+  }
+}
