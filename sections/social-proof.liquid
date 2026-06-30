@@ -27,15 +27,15 @@
 {
   "name": "Social Proof",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by 12,000+ Homes" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What Our Customers Are Saying" }
   ],
   "blocks": [
     {
       "type": "review",
       "name": "Review",
       "settings": [
-        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Finally my pantry looks like it belongs in a magazine. Installed in five minutes, no tools." },
-        { "type": "text", "id": "author", "label": "Author", "default": "Maria T." }
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The candle scent is incredible — my whole apartment smells like a boutique spa now." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Laura M." }
       ]
     }
   ],
@@ -43,9 +43,9 @@
     {
       "name": "Social Proof",
       "blocks": [
-        { "type": "review" },
-        { "type": "review" },
-        { "type": "review" }
+        { "type": "review", "settings": { "quote": "The candle scent is incredible — my whole apartment smells like a boutique spa now.", "author": "Laura M." } },
+        { "type": "review", "settings": { "quote": "The body scrub sponge is genuinely the best I've ever used. My skin has never felt so smooth.", "author": "Sophie R." } },
+        { "type": "review", "settings": { "quote": "Ordered the bath bomb and lip balm as a gift. The recipient cried — in the best way.", "author": "Tomas K." } }
       ]
     }
   ]

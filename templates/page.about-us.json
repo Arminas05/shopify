@@ -4,8 +4,8 @@
     "social_proof": {
       "type": "social-proof",
       "blocks": {
-        "r1": { "type": "review", "settings": { "quote": "Finally my pantry looks like it belongs in a magazine. Installed in five minutes, no tools.", "author": "Maria T." } },
-        "r2": { "type": "review", "settings": { "quote": "Sturdy, beautiful, and my cabinets actually close now.", "author": "James R." } }
+        "r1": { "type": "review", "settings": { "quote": "The candle scent is incredible — my whole apartment smells like a boutique spa now.", "author": "Laura M." } },
+        "r2": { "type": "review", "settings": { "quote": "Ordered as a gift and the packaging was beautiful. My friend absolutely loved it.", "author": "Greta P." } }
       },
       "block_order": ["r1", "r2"]
     }

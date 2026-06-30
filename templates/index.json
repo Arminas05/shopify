@@ -4,24 +4,24 @@
     "trust_bar": {
       "type": "trust-bar",
       "blocks": {
-        "shipping": { "type": "item", "settings": { "icon": "✓", "label": "Free Shipping Over $35" } },
+        "shipping": { "type": "item", "settings": { "icon": "✓", "label": "Free Shipping Over €35" } },
         "guarantee": { "type": "item", "settings": { "icon": "♻", "label": "30-Day Guarantee" } },
-        "homes": { "type": "item", "settings": { "icon": "★", "label": "12,000+ Happy Homes" } },
-        "install": { "type": "item", "settings": { "icon": "🔧", "label": "No-Drill Install" } }
+        "homes": { "type": "item", "settings": { "icon": "★", "label": "Loved by Thousands" } },
+        "ingredients": { "type": "item", "settings": { "icon": "🌿", "label": "Natural Ingredients" } }
       },
-      "block_order": ["shipping", "guarantee", "homes", "install"]
+      "block_order": ["shipping", "guarantee", "homes", "ingredients"]
     },
     "featured_collection": {
       "type": "featured-collection",
-      "settings": { "heading": "Best Sellers", "collection": "kitchen-organization", "products_to_show": 4 }
+      "settings": { "heading": "Best Sellers", "collection": "self-care-essentials", "products_to_show": 4 }
     },
     "problem_solution": { "type": "problem-solution" },
     "social_proof": {
       "type": "social-proof",
       "blocks": {
-        "r1": { "type": "review", "settings": { "quote": "Finally my pantry looks like it belongs in a magazine. Installed in five minutes, no tools.", "author": "Maria T." } },
-        "r2": { "type": "review", "settings": { "quote": "Sturdy, beautiful, and my cabinets actually close now.", "author": "James R." } },
-        "r3": { "type": "review", "settings": { "quote": "Worth every cent — feels like a hotel kitchen now.", "author": "Aiste K." } }
+        "r1": { "type": "review", "settings": { "quote": "The candle scent is incredible — my whole apartment smells like a boutique spa now.", "author": "Laura M." } },
+        "r2": { "type": "review", "settings": { "quote": "The body scrub sponge is genuinely the best I've ever used. My skin has never felt so smooth.", "author": "Sophie R." } },
+        "r3": { "type": "review", "settings": { "quote": "Ordered the bath bomb and lip balm as a gift. The recipient cried — in the best way.", "author": "Tomas K." } }
       },
       "block_order": ["r1", "r2", "r3"]
     },
