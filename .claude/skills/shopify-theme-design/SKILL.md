@@ -19,16 +19,62 @@ Shopify CLI (`shopify theme push`) pointed at this repo.
 ## Store facts (verified via `get-shop-info`)
 
 - Name: Effortless Kitchen Co — effortleskitchen.com
-- Plan: Basic, currency USD, country Lithuania (EEST)
-- Niche: no-drill / small-space kitchen organization (lazy susans,
-  hanging baskets, wall hook racks)
-- Price band: $17–$30 single items, $35–$90 bundles
-- Vendor field on all products: "Effortless Kitchen Co"
-- Recurring tag: "Effortless Pantry Reset" (campaign/collection tag —
-  apply to new organization products unless told otherwise)
-- SKU pattern: `EK-<PRODUCT>-<VARIANT>` (e.g. `EK-ROTATING-ORG-MATCHA-GREEN`)
+- Plan: Basic, currency EUR, country Lithuania
+- **PIVOTED (as of 2026-07-01): store niche is now self-care/spa**, not
+  kitchen organization. All 46 active products are vendor "Spa4You" —
+  candles, body scrubs/buffer sponges, lip balms/scrubs, bath bombs,
+  body butter/lotion, clay masks, pillow mist, bubble bath. Price band
+  roughly EUR 3.95–20.95 (3.1–3.5x margin, fixed in a prior session).
+- Tags on Spa4You products: "Shopify Collective", "Spa4You".
+- Historical/legacy facts below (kitchen-organization era) are kept for
+  reference but no longer describe the live catalog.
+- ~~Niche: no-drill / small-space kitchen organization (lazy susans,
+  hanging baskets, wall hook racks)~~ — superseded by spa pivot above.
+- ~~Price band: $17–$30 single items, $35–$90 bundles~~ — superseded.
+- ~~Vendor field on all products: "Effortless Kitchen Co"~~ — superseded,
+  now "Spa4You".
+- ~~Recurring tag: "Effortless Pantry Reset"~~ — superseded.
+- ~~SKU pattern: `EK-<PRODUCT>-<VARIANT>`~~ — Spa4You SKUs instead follow
+  a `P<CODE><NN>` pattern (e.g. `PVANHON04`).
 - 3 bundle products exist but are ARCHIVED (Complete Kitchen Bundle $89.99,
   Storage Duo $54.99, Wall Hooks 2x $34.99) — ask before reactivating.
+  (These predate the spa pivot; may no longer be relevant.)
+
+## Spa4You catalog taxonomy (productType, set 2026-07-01)
+
+All 46 products previously had empty `productType`. Assigned this
+8-value taxonomy via `graphql_mutation` (`productUpdate`, batched with
+aliases, since the `update-product` built-in tool has no productType
+field):
+
+- Candles (10) — tin/glass/piped candles
+- Body Scrubs (23) — buffer sponges + loose scrub jars
+- Lip Care (5) — balms/scrubs/treatments
+- Body Butter & Lotion (3)
+- Bath Bombs (2)
+- Face Masks (1)
+- Pillow & Room Mist (1)
+- Bubble Bath (1)
+
+Reuse this taxonomy for any new Spa4You products instead of inventing
+new categories.
+
+## SEO fields (Product.seo) — gotchas learned 2026-07-01
+
+- `Product.seo { title description }` were null on all 46 products;
+  filled via `productUpdate(product: {id, seo: {title, description}})`.
+- **Gotcha 1**: if `seo.title` is set to a string identical to the
+  product's actual `title`, Shopify silently stores `null` for it
+  (falls back to using the title) — no error returned. If you want a
+  literal non-null SEO title, differentiate it (e.g. append
+  `" | Spa4You"`) rather than repeating the title verbatim.
+- **Gotcha 2**: the `seo` input object is NOT merged — passing
+  `seo: {title: "..."}` alone will null out any previously-set
+  `description` (and vice versa). Always pass both `title` and
+  `description` together in the same mutation.
+- No dedicated `productImageUpdate`/`productSetImageAlt` mutation
+  exists anymore; image alt text is set via `fileUpdate(files: [{id,
+  alt}])` against `MediaImage` IDs (found via `Product.media`).
 
 ## Tools to use
 
@@ -64,6 +110,20 @@ not narration.
   (marketing_studio_image model, 16:9 hero + 4:3 lifestyle shot).
   Note: Higgsfield free plan caps at 1 concurrent job — queue
   sequentially, don't batch generate calls.
+
+- 2026-07-01: Store confirmed pivoted to self-care/spa niche, vendor
+  "Spa4You", 46 active products, EUR. Titles/descriptions and pricing
+  already fixed in a prior session (not touched this session). Did an
+  SEO/metadata cleanup pass: (1) assigned `productType` to all 46
+  products using an 8-value taxonomy (see below) — previously all
+  empty; (2) set `seo.title`/`seo.description` on all 46 products via
+  `productUpdate` GraphQL mutation — previously all null; discovered
+  two gotchas along the way (SEO title silently nulls if identical to
+  product title; `seo` input isn't merged, must pass title+description
+  together every time); (3) spot-checked 6 products (8 images) for
+  missing image alt text — all were empty, fixed via `fileUpdate`
+  mutation on `MediaImage` IDs. Did not touch price, title wording,
+  description content, tags, or vendor.
 
 ## Page spec (current draft)
 
@@ -124,3 +184,80 @@ above until real photography/images are uploaded).
   (needs `{% render 'sticky-add-to-cart', product: product %}` added
   to whichever product template is in use).
 - New product concept not yet chosen (research phase, per user).
+- Legal policy pages (Settings → Policies) still blocked on real
+  business address + support email — do not invent these, ask the
+  merchant. Repo drafts (`legal/*.md`) also have a company-name
+  mismatch ("Effortless Co" vs live "Effortless Kitchen Co") to
+  reconcile before publishing.
+- Shipping zone gap: shop `shipsToCountries` lists ~160 countries but
+  the "General profile" delivery profile only has rate zones for ~29.
+  NOT necessarily broken in practice — a separate "Shopify Collective"
+  delivery profile (which the Spa4You products actually use) has its
+  own catch-all "International" zone (null country code = rest of
+  world), so Collective products likely have real coverage. Re-verify
+  with a live test-checkout to a non-EU/non-US/non-CA address before
+  assuming this is fine; don't just narrow `shipsToCountries` blindly
+  since that could cut off countries the Collective zone already covers.
+
+## CRITICAL — do not "fix" inventoryPolicy via direct mutation (2026-07-01)
+
+Spa4You/Collective variants show `inventoryPolicy: DENY` with
+`inventoryQuantity: 0` on ~40/46 products, making them
+`availableForSale: false` (blocked from checkout). This LOOKS like a
+bug but **is actively enforced by the Shopify Collective app**: setting
+`inventoryPolicy: CONTINUE` via `productVariantsBulkUpdate` appears to
+succeed, but reverts back to `DENY` within seconds (verified twice,
+independent of any other concurrent tool calls) — Collective is
+almost certainly syncing its own stock truth back onto the listing to
+prevent the store from overselling supplier stock it doesn't actually
+have. **Do not spend time re-running this mutation** — it will not
+hold. Instead: (a) check Shopify Collective app's own settings/support
+for an "allow overselling" toggle if oversell is truly wanted, or (b)
+treat the 0-quantity count as literal (products restock as the
+Spa4You supplier updates real stock) and consider it a supplier
+inventory-availability signal, not a store misconfiguration.
+
+## Store cleanup done (2026-07-01)
+
+- Archived the 3 stale kitchen-organization products (GIDs
+  15407013265748, 15407013200212, 15407013167444) — previously
+  UNLISTED only, a permission bug had blocked full archiving earlier.
+- Deleted "Kitchen Organization" collection (711795507540) and
+  "Bundle Deals — Save Up To 25%" collection (711921369428) — both
+  empty/dead, unreferenced anywhere in theme code (verified via grep).
+- Left "Home page" / `frontpage` collection (711771881812) alone —
+  it's Shopify's built-in default collection; not referenced by this
+  theme but didn't seem worth the risk of deleting a built-in handle.
+  It still contains the 3 now-archived kitchen products; harmless
+  (archived = invisible) but could be emptied/repopulated later.
+- Old discount code `PANTRYRESET20` (kitchen-niche, 20% off) had
+  already EXPIRED naturally — no action needed. Created new
+  `WELCOME10` (10% off, one per customer, no expiry, all
+  products/customers) as the store's first-order welcome code.
+
+## Growth playbook (researched 2026-07-01, not yet executed)
+
+For launching paid acquisition on this catalog (46 SKUs, EUR
+3.95–20.95, Collective-fulfilled, solo operator, small budget
+€10-30/day). Full reasoning in session — key calls:
+
+1. **Ad channel**: Lead with TikTok organic → Spark Ads on proven
+   posts; add Meta only for retargeting once pixel data exists. Don't
+   split a small budget across both channels at once.
+2. **Creative**: Founder-led/UGC-style phone video beats studio shots
+   for this category right now — order a few hero SKUs to yourself,
+   film unboxing/texture/GRWM content.
+3. **Klaviyo flows**: Welcome Series + Abandoned Cart first (week 1),
+   Post-Purchase (review request/cross-sell) second (week 2-3).
+4. **Reviews app**: Judge.me free tier over Loox (no free tier) at
+   this stage.
+5. **AOV lift — do this BEFORE spending on ads**: set the free-shipping
+   threshold at ~130-150% of current AOV (progress-bar effect during
+   cart-building beats bundling or post-purchase upsell for this kind
+   of low-unit-price catalog). Layer bundling/upsell in after, not
+   instead.
+
+Sequencing: free-shipping threshold + Judge.me this week → Klaviyo
+flows within 2 weeks → organic TikTok content immediately (no spend)
+→ Spark Ads once organic + pixel data exist → Meta retargeting after
+that.
