@@ -261,3 +261,44 @@ Sequencing: free-shipping threshold + Judge.me this week → Klaviyo
 flows within 2 weeks → organic TikTok content immediately (no spend)
 → Spark Ads once organic + pixel data exist → Meta retargeting after
 that.
+
+- 2026-07-01: Executed the #1 growth-playbook item in code —
+  `sections/main-cart.liquid` (cart page) rebuilt with: a €35
+  free-shipping progress bar above the item table (sage fill,
+  celebratory state at/over threshold), trust badges (30-Day Guarantee /
+  Natural Ingredients / Secure Checkout) above the Checkout button, a
+  proper -/input/+ quantity stepper (still posts `updates[key]`), a
+  Remove button per line item (submits qty 0 via the same `updates[]`
+  field), and a warmer empty-cart state linking to
+  `/collections/self-care-essentials`. Only this file touched; no
+  other sections/templates modified.
+
+- 2026-07-01: Built site-wide chrome (previously zero header/footer/nav
+  — every template rendered in isolation). Added
+  `sections/header.liquid` (sticky, text logo via schema setting
+  defaulting to shop name, hardcoded nav Home/Shop→
+  `/collections/self-care-essentials`/About Us/Contact, cart icon with
+  live `data-ek-cart-count` bubble, CSS+vanilla-JS mobile hamburger;
+  also renders `{% render 'cart-drawer' %}` here so it's included
+  exactly once site-wide), `sections/footer.liquid` (4-col grid: brand
+  blurb + social icon links via schema `url` settings — all blank,
+  need real URLs; quick links; policy links each guarded with
+  `{% if shop.X_policy %}` since none are published yet; newsletter
+  signup via `{% form 'customer' %}` tagging subscribers `newsletter`;
+  compact text-based trust badges row), and
+  `snippets/cart-drawer.liquid` (off-canvas drawer, CSS transform
+  transition, Ajax Cart API via fetch — `/cart.js`, `/cart/add.js`,
+  `/cart/change.js`, no page reload; prominent free-shipping progress
+  bar at the €35 threshold per the growth playbook; a site-wide
+  `submit` listener intercepts any `form[action^="/cart/add"]` so
+  product forms get Ajax add-to-cart automatically). Wired into
+  `layout/theme.liquid` via `{% section 'header' %}` /
+  `{% section 'footer' %}` around `content_for_layout` — existing CSS
+  variable `<style>` block left untouched, new component styles live
+  inline in the section/snippet files.
+
+  Follow-up needed: real logo image (currently text-only), real social
+  media URLs (all 4 footer settings blank), an actual `/pages/faq` page
+  (footer links to it, may not exist), and Settings → Policies still
+  need publishing for the footer policy links to render (blocked on
+  real business address/support email per earlier note).

@@ -1,0 +1,139 @@
+{%- comment -%}
+  Site-wide footer: brand blurb + social, quick links, legal/policy links,
+  newsletter signup, compact trust badges row.
+{%- endcomment -%}
+
+<footer class="ek-footer">
+  <div class="ek-container ek-footer__grid">
+
+    <div class="ek-footer__col ek-footer__brand">
+      <div class="ek-footer__logo">{{ section.settings.store_name | default: shop.name }}</div>
+      <p>{{ section.settings.blurb }}</p>
+      <div class="ek-footer__social">
+        {% if section.settings.social_instagram != blank %}
+          <a href="{{ section.settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+        {% endif %}
+        {% if section.settings.social_facebook != blank %}
+          <a href="{{ section.settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+        {% endif %}
+        {% if section.settings.social_tiktok != blank %}
+          <a href="{{ section.settings.social_tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">TT</a>
+        {% endif %}
+        {% if section.settings.social_pinterest != blank %}
+          <a href="{{ section.settings.social_pinterest }}" aria-label="Pinterest" target="_blank" rel="noopener">PIN</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="ek-footer__col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="/collections/self-care-essentials">Shop</a></li>
+        <li><a href="/pages/about-us">About Us</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+        <li><a href="/pages/faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="ek-footer__col">
+      <h3>Policies</h3>
+      <ul>
+        {% if shop.privacy_policy %}
+          <li><a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></li>
+        {% endif %}
+        {% if shop.refund_policy %}
+          <li><a href="{{ shop.refund_policy.url }}">Refund Policy</a></li>
+        {% endif %}
+        {% if shop.shipping_policy %}
+          <li><a href="{{ shop.shipping_policy.url }}">Shipping Policy</a></li>
+        {% endif %}
+        {% if shop.terms_of_service %}
+          <li><a href="{{ shop.terms_of_service.url }}">Terms of Service</a></li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="ek-footer__col ek-footer__newsletter">
+      <h3>Join Our List</h3>
+      <p>Self-care tips &amp; first dibs on new drops. 10% off your first order.</p>
+      {% form 'customer' %}
+        {% if form.posted_successfully? %}
+          <p class="ek-footer__newsletter-success">Thanks for subscribing!</p>
+        {% endif %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="ek-footer__newsletter-row">
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="Your email address"
+            required
+            aria-label="Email address"
+          >
+          <button type="submit" class="ek-btn">Subscribe</button>
+        </div>
+      {% endform %}
+    </div>
+
+  </div>
+
+  <div class="ek-container ek-footer__trust">
+    <span>✓ Free Shipping Over €35</span>
+    <span>♻ 30-Day Guarantee</span>
+    <span>🌿 Natural Ingredients</span>
+    <span>🔒 Secure Checkout</span>
+  </div>
+
+  <div class="ek-container ek-footer__bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+  </div>
+</footer>
+
+<style>
+  .ek-footer{background:var(--ek-charcoal);color:#f2ede2;padding:56px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;}
+  .ek-footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-bottom:40px;}
+  .ek-footer__col h3{font-family:Georgia,'Times New Roman',serif;font-size:16px;margin:0 0 14px;color:#fff;}
+  .ek-footer__col ul{list-style:none;margin:0;padding:0;}
+  .ek-footer__col li{margin-bottom:10px;}
+  .ek-footer__col a{color:#d8d2c4;text-decoration:none;}
+  .ek-footer__col a:hover{color:var(--ek-sage);}
+  .ek-footer__logo{font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#fff;margin-bottom:12px;}
+  .ek-footer__brand p{color:#c9c3b6;line-height:1.6;}
+  .ek-footer__social{display:flex;gap:10px;margin-top:14px;}
+  .ek-footer__social a{
+    display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+    border:1px solid #5a5a54;border-radius:50%;font-size:11px;letter-spacing:.02em;color:#f2ede2;text-decoration:none;
+  }
+  .ek-footer__social a:hover{border-color:var(--ek-sage);color:var(--ek-sage);}
+  .ek-footer__newsletter-row{display:flex;gap:8px;margin-top:10px;}
+  .ek-footer__newsletter-row input{
+    flex:1;padding:12px;border:1px solid #5a5a54;background:#3a3a35;color:#fff;border-radius:2px;font-size:14px;
+  }
+  .ek-footer__newsletter-row .ek-btn{padding:12px 20px;font-size:12px;white-space:nowrap;}
+  .ek-footer__newsletter-success{color:var(--ek-sage);}
+  .ek-footer__trust{
+    display:flex;flex-wrap:wrap;gap:24px;justify-content:center;
+    border-top:1px solid #4a4a44;padding:18px 24px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#c9c3b6;
+  }
+  .ek-footer__bottom{padding:16px 24px 24px;text-align:center;font-size:12px;color:#8f8a7d;}
+
+  @media (max-width: 900px) {
+    .ek-footer__grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width: 560px) {
+    .ek-footer__grid{grid-template-columns:1fr;}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "store_name", "label": "Store name", "default": "Effortless Kitchen Co" },
+    { "type": "textarea", "id": "blurb", "label": "Brand blurb", "default": "Small-batch, natural self-care essentials — candles, scrubs, and balms made to slow you down." },
+    { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+    { "type": "url", "id": "social_pinterest", "label": "Pinterest URL" }
+  ]
+}
+{% endschema %}

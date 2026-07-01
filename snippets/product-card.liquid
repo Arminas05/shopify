@@ -1,0 +1,49 @@
+{%- comment -%}
+  Reusable product card. Usage: {% render 'product-card', product: product %}
+  Matches the visual pattern from sections/featured-collection.liquid.
+{%- endcomment -%}
+<div class="ek-product-card">
+  <a href="{{ product.url }}" class="ek-product-card__link">
+    <div class="ek-product-card__media">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy" width="600" height="600">
+      {% endif %}
+      {% if product.compare_at_price > product.price %}
+        <span class="ek-product-card__badge">Sale</span>
+      {% endif %}
+    </div>
+    <p class="ek-product-card__title">{{ product.title }}</p>
+    <p class="ek-product-card__price">
+      {% if product.compare_at_price > product.price %}
+        <span class="ek-product-card__price--compare">{{ product.compare_at_price | money }}</span>
+        <span class="ek-product-card__price--sale">{{ product.price | money }}</span>
+      {% else %}
+        {{ product.price | money }}
+      {% endif %}
+    </p>
+  </a>
+  {% if product.available %}
+    <form method="post" action="/cart/add" class="ek-product-card__form">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id | default: product.variants.first.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="ek-btn ek-product-card__add">Add to Cart</button>
+    </form>
+  {% else %}
+    <button type="button" class="ek-btn ek-product-card__add" disabled>Sold Out</button>
+  {% endif %}
+</div>
+
+<style>
+  .ek-product-card{text-decoration:none;color:inherit;display:flex;flex-direction:column;}
+  .ek-product-card__link{text-decoration:none;color:inherit;display:block;}
+  .ek-product-card__media{position:relative;aspect-ratio:1/1;overflow:hidden;background:#efe9dd;border-radius:4px;margin-bottom:12px;}
+  .ek-product-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+  .ek-product-card:hover .ek-product-card__media img{transform:scale(1.04);}
+  .ek-product-card__badge{position:absolute;top:10px;left:10px;background:var(--ek-wood);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:2px;font-family:Helvetica,Arial,sans-serif;}
+  .ek-product-card__title{font-size:15px;margin:0 0 4px;font-family:Helvetica,Arial,sans-serif;}
+  .ek-product-card__price{margin:0 0 12px;color:var(--ek-wood);font-weight:bold;font-family:Helvetica,Arial,sans-serif;}
+  .ek-product-card__price--compare{text-decoration:line-through;color:#9a9186;font-weight:normal;margin-right:8px;}
+  .ek-product-card__form{margin-top:auto;}
+  .ek-product-card__add{width:100%;text-align:center;padding:10px 20px;font-size:12px;cursor:pointer;border:none;}
+  .ek-product-card__add:disabled{background:#c9c2b4;cursor:not-allowed;}
+</style>

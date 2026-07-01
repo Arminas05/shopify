@@ -1,0 +1,82 @@
+{%- comment -%}
+  Site-wide header: logo/store name, nav, cart icon + count, mobile hamburger.
+  Cart drawer is rendered once here (available site-wide).
+{%- endcomment -%}
+
+<header class="ek-header">
+  <div class="ek-container ek-header__row">
+    <a href="/" class="ek-header__logo">{{ section.settings.store_name | default: shop.name }}</a>
+
+    <nav class="ek-header__nav" data-ek-nav>
+      <a href="/">Home</a>
+      <a href="/collections/self-care-essentials">Shop</a>
+      <a href="/pages/about-us">About Us</a>
+      <a href="/pages/contact">Contact</a>
+    </nav>
+
+    <div class="ek-header__actions">
+      <a href="#" class="ek-header__cart" data-ek-cart-open aria-label="Open cart">
+        <span class="ek-header__cart-icon">🛍</span>
+        <span class="ek-header__cart-count" data-ek-cart-count style="display:{% if cart.item_count > 0 %}inline-flex{% else %}none{% endif %};">{{ cart.item_count }}</span>
+      </a>
+      <button type="button" class="ek-header__hamburger" data-ek-hamburger aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% render 'cart-drawer' %}
+
+<style>
+  .ek-header{background:var(--ek-cream);border-bottom:1px solid #e7e1d4;position:sticky;top:0;z-index:500;}
+  .ek-header__row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:24px;}
+  .ek-header__logo{
+    font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;
+    color:var(--ek-charcoal);text-decoration:none;white-space:nowrap;
+  }
+  .ek-header__nav{display:flex;gap:28px;font-family:Helvetica,Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.04em;}
+  .ek-header__nav a{color:var(--ek-charcoal);text-decoration:none;}
+  .ek-header__nav a:hover{color:var(--ek-sage);}
+  .ek-header__actions{display:flex;align-items:center;gap:16px;}
+  .ek-header__cart{position:relative;text-decoration:none;font-size:22px;display:flex;align-items:center;}
+  .ek-header__cart-count{
+    position:absolute;top:-6px;right:-10px;background:var(--ek-wood);color:#fff;
+    font-size:11px;font-family:Helvetica,Arial,sans-serif;min-width:18px;height:18px;border-radius:9px;
+    align-items:center;justify-content:center;padding:0 4px;
+  }
+  .ek-header__hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:6px;}
+  .ek-header__hamburger span{width:22px;height:2px;background:var(--ek-charcoal);display:block;}
+
+  @media (max-width: 768px) {
+    .ek-header__nav{
+      position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ek-cream);border-bottom:1px solid #e7e1d4;
+      max-height:0;overflow:hidden;transition:max-height .25s ease;
+    }
+    .ek-header__nav a{padding:14px 24px;border-top:1px solid #eee2d4;}
+    .ek-header__nav.is-open{max-height:300px;}
+    .ek-header__hamburger{display:flex;}
+  }
+</style>
+
+<script>
+(function(){
+  var btn = document.querySelector('[data-ek-hamburger]');
+  var nav = document.querySelector('[data-ek-nav]');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function(){
+    var isOpen = nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "store_name", "label": "Store name (logo text)", "default": "Effortless Kitchen Co" }
+  ]
+}
+{% endschema %}

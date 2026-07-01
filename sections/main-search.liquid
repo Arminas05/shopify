@@ -1,0 +1,66 @@
+<div class="ek-search-page ek-container">
+
+  <div class="ek-search-page__header">
+    <h1 class="ek-search-page__title">Search</h1>
+    <form method="get" action="/search" role="search" class="ek-search-form">
+      <input type="hidden" name="type" value="product">
+      <input
+        type="search"
+        name="q"
+        class="ek-search-form__input"
+        placeholder="Search products…"
+        value="{{ search.terms | escape }}"
+        aria-label="Search products"
+      >
+      <button type="submit" class="ek-btn ek-search-form__submit">Search</button>
+    </form>
+  </div>
+
+  {% if search.performed %}
+    <p class="ek-search-page__count">
+      {{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for &ldquo;{{ search.terms }}&rdquo;
+    </p>
+
+    {% if search.results_count > 0 %}
+      <div class="ek-collection-page__grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="ek-collection-page__empty">
+        <p>No results found for &ldquo;{{ search.terms }}&rdquo;. Try a different search term.</p>
+        <a href="/collections/self-care-essentials" class="ek-btn">Browse All Products</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="ek-collection-page__empty">
+      <p>Search for candles, body scrubs, bath bombs, and more.</p>
+      <a href="/collections/self-care-essentials" class="ek-btn">Browse All Products</a>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .ek-search-page{padding:48px 24px 80px;}
+  .ek-search-page__header{text-align:center;margin-bottom:32px;}
+  .ek-search-page__title{font-size:36px;margin:0 0 24px;}
+  .ek-search-form{display:flex;justify-content:center;gap:10px;max-width:480px;margin:0 auto;}
+  .ek-search-form__input{flex:1;padding:12px 16px;border:1px solid #cfc6b4;border-radius:2px;font-family:Helvetica,Arial,sans-serif;font-size:15px;}
+  .ek-search-page__count{text-align:center;font-family:Helvetica,Arial,sans-serif;color:#5c564a;font-size:14px;margin-bottom:32px;}
+  .ek-collection-page__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 16px;}
+  @media (min-width:700px){.ek-collection-page__grid{grid-template-columns:repeat(3,1fr);gap:28px;}}
+  @media (min-width:1000px){.ek-collection-page__grid{grid-template-columns:repeat(4,1fr);}}
+  .ek-collection-page__empty{text-align:center;padding:60px 20px;font-family:Helvetica,Arial,sans-serif;color:#5c564a;}
+  .ek-collection-page__empty p{margin-bottom:20px;}
+</style>
+
+{% schema %}
+{
+  "name": "Main Search",
+  "settings": [],
+  "presets": [{ "name": "Main Search" }]
+}
+{% endschema %}

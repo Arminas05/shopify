@@ -1,6 +1,10 @@
 <div class="ek-contact ek-container">
   <h1 class="ek-contact__heading">{{ section.settings.heading }}</h1>
   <p class="ek-contact__intro">{{ section.settings.intro }}</p>
+  <p class="ek-contact__response-time">{{ section.settings.response_time }}</p>
+  {% if shop.email %}
+    <p class="ek-contact__alt">Prefer email? Reach us directly at <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.</p>
+  {% endif %}
 
   {% form 'contact' %}
     {% if form.posted_successfully? %}
@@ -23,6 +27,9 @@
   .ek-contact__heading{font-size:30px;margin:0 0 12px;}
   .ek-contact__intro{color:#4a4a45;margin:0 0 28px;}
   .ek-contact__success{background:#e9f0e3;color:#3c5a2f;padding:12px;border-radius:4px;margin-bottom:20px;}
+  .ek-contact__response-time{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#6b6b63;margin:0 0 8px;}
+  .ek-contact__alt{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#6b6b63;margin:0 0 28px;}
+  .ek-contact__alt a{color:#8a9a7e;}
   .ek-contact label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;margin:16px 0 6px;}
   .ek-contact input,.ek-contact textarea{width:100%;padding:10px;border:1px solid #e7e1d4;border-radius:4px;font-family:inherit;box-sizing:border-box;}
   .ek-contact button{margin-top:20px;}
@@ -33,7 +40,8 @@
   "name": "Contact Form",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Get in Touch" },
-    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Questions about an order or a product? Send us a message and we'll respond within 1 business day." }
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Questions about an order or a product? Send us a message and we'll respond within 1 business day." },
+    { "type": "text", "id": "response_time", "label": "Response time note", "default": "We typically respond within 1 business day." }
   ],
   "presets": [{ "name": "Contact Form" }]
 }

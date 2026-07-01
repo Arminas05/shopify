@@ -1,0 +1,124 @@
+<div class="ek-collection-page ek-container">
+
+  <nav class="ek-breadcrumb" aria-label="breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ collection.title }}</span>
+  </nav>
+
+  <div class="ek-collection-page__header">
+    <h1 class="ek-collection-page__title">{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="ek-collection-page__description">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+
+  <div class="ek-collection-page__toolbar">
+    {% if collection.all_types.size > 0 %}
+      <div class="ek-filter-pills">
+        <a href="{{ collection.url }}" class="ek-filter-pill{% if params.type == blank %} ek-filter-pill--active{% endif %}">All</a>
+        {% for type in collection.all_types %}
+          {% if type != blank %}
+            <a href="{{ collection.url }}?type={{ type | url_param_escape }}" class="ek-filter-pill{% if params.type == type %} ek-filter-pill--active{% endif %}">{{ type }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="get" action="{{ collection.url }}" class="ek-sort-form">
+      {% if params.type %}
+        <input type="hidden" name="type" value="{{ params.type }}">
+      {% endif %}
+      <label for="ek-sort-by" class="ek-sort-form__label">Sort by</label>
+      <select name="sort_by" id="ek-sort-by" class="ek-sort-form__select" onchange="this.form.submit()">
+        <option value="manual" {% if collection.sort_by == "manual" %}selected{% endif %}>Featured</option>
+        <option value="best-selling" {% if collection.sort_by == "best-selling" %}selected{% endif %}>Best Selling</option>
+        <option value="title-ascending" {% if collection.sort_by == "title-ascending" %}selected{% endif %}>Alphabetically, A-Z</option>
+        <option value="title-descending" {% if collection.sort_by == "title-descending" %}selected{% endif %}>Alphabetically, Z-A</option>
+        <option value="price-ascending" {% if collection.sort_by == "price-ascending" %}selected{% endif %}>Price, low to high</option>
+        <option value="price-descending" {% if collection.sort_by == "price-descending" %}selected{% endif %}>Price, high to low</option>
+        <option value="created-descending" {% if collection.sort_by == "created-descending" %}selected{% endif %}>Newest</option>
+      </select>
+      <noscript><button type="submit" class="ek-btn ek-sort-form__submit">Apply</button></noscript>
+    </form>
+  </div>
+
+  {% paginate collection.products by 24 %}
+    {% assign filter_type = params.type %}
+    {% assign visible_count = 0 %}
+    {% if collection.products.size > 0 %}
+      <div class="ek-collection-page__grid">
+        {% for product in collection.products %}
+          {% if filter_type == blank or product.type == filter_type %}
+            {% assign visible_count = visible_count | plus: 1 %}
+            {% render 'product-card', product: product %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if visible_count == 0 %}
+        <div class="ek-collection-page__empty">
+          <p>No products match "{{ filter_type }}" on this page. Try another filter or page.</p>
+          <a href="{{ collection.url }}" class="ek-btn">Clear Filter</a>
+        </div>
+      {% endif %}
+
+      {% if paginate.pages > 1 %}
+        <nav class="ek-pagination" aria-label="pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="ek-pagination__link">&larr; Previous</a>
+          {% endif %}
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="ek-pagination__link">{{ part.title }}</a>
+            {% else %}
+              <span class="ek-pagination__current">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="ek-pagination__link">Next &rarr;</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="ek-collection-page__empty">
+        <p>No products found in this collection right now.</p>
+        <a href="/collections/self-care-essentials" class="ek-btn">Browse All Products</a>
+      </div>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
+<style>
+  .ek-collection-page{padding:48px 24px 80px;}
+  .ek-breadcrumb{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#77705f;margin-bottom:24px;}
+  .ek-breadcrumb a{color:#77705f;text-decoration:none;}
+  .ek-breadcrumb a:hover{color:var(--ek-charcoal);}
+  .ek-breadcrumb span[aria-hidden]{margin:0 6px;}
+  .ek-collection-page__header{text-align:center;margin-bottom:32px;}
+  .ek-collection-page__title{font-size:36px;margin:0 0 12px;}
+  .ek-collection-page__description{max-width:640px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#5c564a;font-size:15px;line-height:1.6;}
+  .ek-collection-page__toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;border-bottom:1px solid #e4ddce;padding-bottom:20px;}
+  .ek-filter-pills{display:flex;flex-wrap:wrap;gap:8px;}
+  .ek-filter-pill{font-family:Helvetica,Arial,sans-serif;font-size:13px;text-decoration:none;color:var(--ek-charcoal);border:1px solid #cfc6b4;border-radius:20px;padding:6px 16px;transition:background .2s,color .2s;}
+  .ek-filter-pill:hover{background:#efe9dd;}
+  .ek-filter-pill--active{background:var(--ek-sage);border-color:var(--ek-sage);color:#fff;}
+  .ek-sort-form{display:flex;align-items:center;gap:8px;font-family:Helvetica,Arial,sans-serif;font-size:13px;}
+  .ek-sort-form__select{padding:8px 12px;border:1px solid #cfc6b4;border-radius:2px;background:#fff;font-family:inherit;font-size:13px;}
+  .ek-collection-page__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 16px;}
+  @media (min-width:700px){.ek-collection-page__grid{grid-template-columns:repeat(3,1fr);gap:28px;}}
+  @media (min-width:1000px){.ek-collection-page__grid{grid-template-columns:repeat(4,1fr);}}
+  .ek-pagination{display:flex;justify-content:center;gap:12px;margin-top:48px;font-family:Helvetica,Arial,sans-serif;font-size:14px;}
+  .ek-pagination__link{color:var(--ek-charcoal);text-decoration:none;padding:6px 10px;}
+  .ek-pagination__link:hover{text-decoration:underline;}
+  .ek-pagination__current{padding:6px 10px;font-weight:bold;color:var(--ek-wood);}
+  .ek-collection-page__empty{text-align:center;padding:60px 20px;font-family:Helvetica,Arial,sans-serif;color:#5c564a;}
+  .ek-collection-page__empty p{margin-bottom:20px;}
+</style>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": [],
+  "presets": [{ "name": "Main Collection" }]
+}
+{% endschema %}

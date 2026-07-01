@@ -2,13 +2,36 @@
   <h1 class="ek-cart__heading">Your Cart</h1>
 
   {% if cart.item_count == 0 %}
-    <p class="ek-cart__empty">Your cart is empty.</p>
-    <a href="/collections/all" class="ek-btn">Continue Shopping</a>
+    <div class="ek-cart__empty-state">
+      <p class="ek-cart__empty">Your cart is feeling a little too relaxed — it's empty!</p>
+      <p class="ek-cart__empty-sub">Fill it with something soothing. Not sure where to start? Take a look at our <a href="/collections/self-care-essentials">self-care essentials</a>.</p>
+      <a href="/collections/all" class="ek-btn">Continue Shopping</a>
+    </div>
   {% else %}
+    {% liquid
+      assign ek_threshold = 3500
+      assign ek_total = cart.total_price
+      assign ek_remaining = ek_threshold | minus: ek_total
+      assign ek_percent = ek_total | times: 100 | divided_by: ek_threshold
+      if ek_percent > 100
+        assign ek_percent = 100
+      endif
+    %}
+    <div class="ek-cart__shipping-bar" role="status">
+      {% if ek_remaining > 0 %}
+        <p class="ek-cart__shipping-msg">You're <strong>{{ ek_remaining | money }}</strong> away from free shipping!</p>
+      {% else %}
+        <p class="ek-cart__shipping-msg ek-cart__shipping-msg--done">🎉 You've unlocked free shipping!</p>
+      {% endif %}
+      <div class="ek-cart__progress">
+        <div class="ek-cart__progress-fill" style="width: {{ ek_percent }}%;"></div>
+      </div>
+    </div>
+
     {% form 'cart', cart %}
       <table class="ek-cart__table">
         <thead>
-          <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+          <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
         </thead>
         <tbody>
           {% for item in cart.items %}
@@ -24,9 +47,16 @@
               </td>
               <td>{{ item.price | money }}</td>
               <td>
-                <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="ek-cart__qty">
+                <div class="ek-qty-stepper">
+                  <button type="button" class="ek-qty-stepper__btn ek-qty-stepper__btn--minus" aria-label="Decrease quantity">−</button>
+                  <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="ek-cart__qty ek-qty-stepper__input" inputmode="numeric">
+                  <button type="button" class="ek-qty-stepper__btn ek-qty-stepper__btn--plus" aria-label="Increase quantity">+</button>
+                </div>
               </td>
               <td>{{ item.line_price | money }}</td>
+              <td class="ek-cart__remove-cell">
+                <button type="submit" name="updates[{{ item.key }}]" value="0" class="ek-cart__remove" aria-label="Remove {{ item.product.title }} from cart">Remove</button>
+              </td>
             </tr>
           {% endfor %}
         </tbody>
@@ -35,6 +65,13 @@
       <div class="ek-cart__summary">
         <p class="ek-cart__subtotal">Subtotal: <strong>{{ cart.total_price | money }}</strong></p>
         <p class="ek-cart__note">Shipping and taxes calculated at checkout.</p>
+
+        <div class="ek-cart__trust-badges">
+          <span class="ek-cart__trust-badge">♻ 30-Day Guarantee</span>
+          <span class="ek-cart__trust-badge">🌿 Natural Ingredients</span>
+          <span class="ek-cart__trust-badge">🔒 Secure Checkout</span>
+        </div>
+
         <button type="submit" name="update" class="ek-btn ek-cart__update">Update Cart</button>
         <button type="submit" name="checkout" class="ek-btn ek-cart__checkout">Checkout</button>
       </div>
@@ -45,7 +82,17 @@
 <style>
   .ek-cart{padding:48px 24px;}
   .ek-cart__heading{font-size:30px;margin:0 0 28px;}
-  .ek-cart__empty{margin-bottom:20px;}
+  .ek-cart__empty-state{padding:24px 0;}
+  .ek-cart__empty{margin-bottom:8px;font-size:18px;}
+  .ek-cart__empty-sub{margin:0 0 20px;color:#5c5c56;font-family:Helvetica,Arial,sans-serif;}
+  .ek-cart__empty-sub a{color:var(--ek-sage);font-weight:bold;}
+
+  .ek-cart__shipping-bar{background:var(--ek-cream);border:1px solid #e7e1d4;border-radius:8px;padding:16px 20px;margin-bottom:28px;}
+  .ek-cart__shipping-msg{margin:0 0 10px;font-family:Helvetica,Arial,sans-serif;font-size:15px;color:var(--ek-charcoal);}
+  .ek-cart__shipping-msg--done{color:var(--ek-sage);font-weight:bold;}
+  .ek-cart__progress{width:100%;height:10px;background:#e7e1d4;border-radius:6px;overflow:hidden;}
+  .ek-cart__progress-fill{height:100%;background:var(--ek-sage);border-radius:6px;transition:width .3s ease;}
+
   .ek-cart__table{width:100%;border-collapse:collapse;margin-bottom:32px;}
   .ek-cart__table th{text-align:left;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;color:#777;border-bottom:1px solid #e7e1d4;padding-bottom:10px;}
   .ek-cart__table td{padding:16px 0;border-bottom:1px solid #f0ece2;vertical-align:middle;}
@@ -53,13 +100,42 @@
   .ek-cart__product img{width:64px;height:64px;object-fit:cover;border-radius:4px;}
   .ek-cart__product-title{margin:0;font-weight:bold;}
   .ek-cart__product-variant{margin:2px 0 0;font-size:13px;color:#777;}
-  .ek-cart__qty{width:60px;padding:6px;border:1px solid #e7e1d4;border-radius:4px;}
+
+  .ek-qty-stepper{display:inline-flex;align-items:center;border:1px solid #e7e1d4;border-radius:4px;overflow:hidden;}
+  .ek-qty-stepper__btn{width:30px;height:32px;background:#fff;border:none;cursor:pointer;font-size:16px;line-height:1;color:var(--ek-charcoal);}
+  .ek-qty-stepper__btn:hover{background:var(--ek-cream);}
+  .ek-cart__qty.ek-qty-stepper__input{width:44px;height:32px;padding:0;border:none;border-left:1px solid #e7e1d4;border-right:1px solid #e7e1d4;text-align:center;-moz-appearance:textfield;}
+  .ek-qty-stepper__input::-webkit-outer-spin-button,.ek-qty-stepper__input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+
+  .ek-cart__remove-cell{text-align:right;}
+  .ek-cart__remove{background:none;border:none;color:#a33;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-decoration:underline;cursor:pointer;padding:0;}
+  .ek-cart__remove:hover{color:#7a2424;}
+
   .ek-cart__summary{text-align:right;}
   .ek-cart__subtotal{font-size:18px;}
   .ek-cart__note{font-size:13px;color:#777;margin-bottom:18px;}
+  .ek-cart__trust-badges{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:18px;font-family:Helvetica,Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#4a4a45;}
   .ek-cart__update{background:transparent;color:var(--ek-charcoal);border:1px solid var(--ek-charcoal);margin-right:12px;}
   .ek-cart__update,.ek-cart__checkout{cursor:pointer;}
 </style>
+
+<script>
+  (function () {
+    document.querySelectorAll('.ek-qty-stepper').forEach(function (stepper) {
+      var input = stepper.querySelector('.ek-qty-stepper__input');
+      var minus = stepper.querySelector('.ek-qty-stepper__btn--minus');
+      var plus = stepper.querySelector('.ek-qty-stepper__btn--plus');
+      minus.addEventListener('click', function () {
+        var val = parseInt(input.value, 10) || 0;
+        input.value = Math.max(0, val - 1);
+      });
+      plus.addEventListener('click', function () {
+        var val = parseInt(input.value, 10) || 0;
+        input.value = val + 1;
+      });
+    });
+  })();
+</script>
 
 {% schema %}
 { "name": "Main Cart", "settings": [] }

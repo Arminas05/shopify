@@ -1,0 +1,38 @@
+{% comment %}
+  Renders "You Might Also Like" using Shopify's native product recommendations
+  engine (honest, no fabricated data — Shopify picks related products based on
+  purchasing/viewing patterns and catalog similarity, e.g. shared productType).
+  Usage: {% render 'product-recommendations', product: product %}
+{% endcomment %}
+{% recommendations product: product, limit: 4 %}
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <div class="ek-related ek-container">
+      <h2 class="ek-related__title">You Might Also Like</h2>
+      <div class="ek-related__grid">
+        {% for rec_product in recommendations.products %}
+          <a href="{{ rec_product.url }}" class="ek-related__item">
+            <div class="ek-related__image">
+              {% if rec_product.featured_image %}
+                <img src="{{ rec_product.featured_image | image_url: width: 400 }}" alt="{{ rec_product.title | escape }}" loading="lazy">
+              {% endif %}
+            </div>
+            <p class="ek-related__name">{{ rec_product.title }}</p>
+            <p class="ek-related__price">{{ rec_product.price | money }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endrecommendations %}
+
+<style>
+  .ek-related{padding:40px 24px;border-top:1px solid #e7e1d4;}
+  .ek-related__title{font-size:22px;margin:0 0 24px;text-align:center;}
+  .ek-related__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .ek-related__item{display:block;text-decoration:none;color:var(--ek-charcoal);}
+  .ek-related__image{aspect-ratio:1/1;background:var(--ek-cream);border-radius:6px;overflow:hidden;margin-bottom:10px;}
+  .ek-related__image img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ek-related__name{font-size:14px;margin:0 0 4px;line-height:1.4;}
+  .ek-related__price{font-size:14px;color:var(--ek-wood);font-weight:bold;font-family:Helvetica,Arial,sans-serif;margin:0;}
+  @media (max-width:768px){ .ek-related__grid{grid-template-columns:repeat(2,1fr);} }
+</style>

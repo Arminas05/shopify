@@ -1,3 +1,14 @@
+<nav class="ek-breadcrumb ek-container" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  {% assign ek_collection = product.collections.first %}
+  {% if ek_collection %}
+    <span class="ek-breadcrumb__sep">/</span>
+    <a href="{{ ek_collection.url }}">{{ ek_collection.title }}</a>
+  {% endif %}
+  <span class="ek-breadcrumb__sep">/</span>
+  <span class="ek-breadcrumb__current">{{ product.title }}</span>
+</nav>
+
 <div class="ek-product ek-container">
   <div class="ek-product__media">
     {% if product.featured_image %}
@@ -16,8 +27,14 @@
     <h1 class="ek-product__title">{{ product.title }}</h1>
     <p class="ek-product__price">{{ product.price | money }}</p>
 
-    {% if product.metafields.reviews.rating %}
-      <p class="ek-product__rating">★★★★★ <span>{{ product.metafields.reviews.rating_count }} reviews</span></p>
+    {% if product.metafields.reviews.rating.value %}
+      {% assign ek_rating = product.metafields.reviews.rating.value %}
+      <p class="ek-product__rating">
+        {% for i in (1..5) %}{% if i <= ek_rating %}★{% else %}☆{% endif %}{% endfor %}
+        {% if product.metafields.reviews.rating_count.value %}
+          <span>{{ product.metafields.reviews.rating_count.value }} reviews</span>
+        {% endif %}
+      </p>
     {% endif %}
 
     <div class="ek-product__description">{{ product.description }}</div>
@@ -38,6 +55,15 @@
 
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
 
+      <div class="ek-product__qty">
+        <label class="ek-product__option-label" for="ek-qty-input">Quantity</label>
+        <div class="ek-qty-stepper">
+          <button type="button" class="ek-qty-stepper__btn" id="ek-qty-decrease" aria-label="Decrease quantity">−</button>
+          <input type="number" name="quantity" id="ek-qty-input" class="ek-qty-stepper__input" value="1" min="1" inputmode="numeric">
+          <button type="button" class="ek-qty-stepper__btn" id="ek-qty-increase" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
       {% if product.selected_or_first_available_variant.available %}
         <button type="submit" name="add" class="ek-btn ek-product__add">Add to Cart — {{ product.price | money }}</button>
       {% else %}
@@ -46,30 +72,97 @@
     {% endform %}
 
     <div class="ek-product__trust">
-      <p>✓ 30-day money-back guarantee</p>
-      <p>✓ Free shipping over $35</p>
+      <p>✓ 30-Day Guarantee</p>
+      <p>✓ Free Shipping Over €35</p>
       <p>✓ Ships within 1-2 business days</p>
+    </div>
+
+    <div class="ek-product__accordion">
+      <details class="ek-accordion" open>
+        <summary>Shipping &amp; Returns</summary>
+        <div class="ek-accordion__body">
+          {% if section.settings.shipping_copy != blank %}
+            <p>{{ section.settings.shipping_copy }}</p>
+          {% else %}
+            <p>Orders ship within 1-2 business days. Free shipping on orders over €35. We offer a 30-day money-back guarantee — if you're not happy, we'll make it right.</p>
+          {% endif %}
+          {% if shop.shipping_policy %}
+            <p><a href="{{ shop.shipping_policy.url }}">Read our full shipping &amp; returns policy →</a></p>
+          {% endif %}
+        </div>
+      </details>
+
+      <details class="ek-accordion">
+        <summary>Ingredients &amp; Materials</summary>
+        <div class="ek-accordion__body">
+          {% if section.settings.ingredients_copy != blank %}
+            <p>{{ section.settings.ingredients_copy }}</p>
+          {% else %}
+            <p>Made with skin-loving natural ingredients — think shea butter, botanical oils, and plant-derived scents — without harsh sulfates or synthetic fillers. See the full ingredient list on the product packaging.</p>
+          {% endif %}
+          {% if shop.refund_policy %}
+            <p><a href="{{ shop.refund_policy.url }}">View our refund policy →</a></p>
+          {% endif %}
+        </div>
+      </details>
+
+      <details class="ek-accordion">
+        <summary>Our Guarantee</summary>
+        <div class="ek-accordion__body">
+          {% if section.settings.guarantee_copy != blank %}
+            <p>{{ section.settings.guarantee_copy }}</p>
+          {% else %}
+            <p>Love it or your money back. If your order doesn't meet expectations within 30 days, reach out and we'll make it right — no hassle.</p>
+          {% endif %}
+        </div>
+      </details>
     </div>
   </div>
 </div>
 
+{% render 'product-recommendations', product: product %}
+
 {% render 'sticky-add-to-cart', product: product %}
 
 <style>
-  .ek-product{padding:48px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .ek-breadcrumb{padding:16px 24px 0;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#6b6b64;}
+  .ek-breadcrumb a{color:#6b6b64;text-decoration:none;}
+  .ek-breadcrumb a:hover{text-decoration:underline;color:var(--ek-charcoal);}
+  .ek-breadcrumb__sep{margin:0 6px;}
+  .ek-breadcrumb__current{color:var(--ek-charcoal);}
+
+  .ek-product{padding:24px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
   .ek-product__media img#ek-product-main-image{width:100%;border-radius:6px;display:block;}
   .ek-product__thumbs{display:flex;gap:10px;margin-top:12px;}
   .ek-product__thumb{width:64px;height:64px;object-fit:cover;border-radius:4px;cursor:pointer;border:1px solid #e7e1d4;}
   .ek-product__title{font-size:30px;margin:0 0 8px;}
   .ek-product__price{font-size:22px;color:var(--ek-wood);font-weight:bold;margin:0 0 8px;font-family:Helvetica,Arial,sans-serif;}
-  .ek-product__rating{color:var(--ek-wood);font-family:Helvetica,Arial,sans-serif;font-size:14px;margin:0 0 20px;}
-  .ek-product__rating span{color:#777;margin-left:6px;}
+  .ek-product__rating{color:var(--ek-wood);font-family:Helvetica,Arial,sans-serif;font-size:14px;margin:0 0 20px;letter-spacing:1px;}
+  .ek-product__rating span{color:#777;margin-left:6px;letter-spacing:normal;}
   .ek-product__description{line-height:1.7;margin-bottom:24px;}
   .ek-product__option-label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;margin-bottom:6px;}
   .ek-product__option-select{display:block;margin-bottom:16px;padding:10px;border:1px solid #e7e1d4;border-radius:4px;min-width:200px;}
+
+  .ek-product__qty{margin-bottom:16px;}
+  .ek-qty-stepper{display:inline-flex;align-items:stretch;border:1px solid #e7e1d4;border-radius:4px;overflow:hidden;width:fit-content;}
+  .ek-qty-stepper__btn{width:40px;background:#fff;border:none;font-size:18px;cursor:pointer;color:var(--ek-charcoal);}
+  .ek-qty-stepper__btn:hover{background:var(--ek-cream);}
+  .ek-qty-stepper__input{width:52px;border:none;border-left:1px solid #e7e1d4;border-right:1px solid #e7e1d4;text-align:center;font-size:15px;-moz-appearance:textfield;}
+  .ek-qty-stepper__input::-webkit-outer-spin-button,.ek-qty-stepper__input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+
   .ek-product__add{width:100%;text-align:center;font-size:15px;padding:16px;border:none;cursor:pointer;}
   .ek-product__trust{margin-top:24px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#4a4a45;}
   .ek-product__trust p{margin:4px 0;}
+
+  .ek-product__accordion{margin-top:28px;border-top:1px solid #e7e1d4;}
+  .ek-accordion{border-bottom:1px solid #e7e1d4;}
+  .ek-accordion summary{padding:16px 0;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:.03em;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ek-charcoal);}
+  .ek-accordion summary::-webkit-details-marker{display:none;}
+  .ek-accordion summary::after{content:'+';font-size:18px;font-weight:normal;}
+  .ek-accordion[open] summary::after{content:'−';}
+  .ek-accordion__body{padding:0 0 18px;line-height:1.7;font-size:14px;color:#4a4a45;}
+  .ek-accordion__body a{color:var(--ek-wood);}
+
   @media (max-width:768px){ .ek-product{grid-template-columns:1fr;} }
 </style>
 
@@ -80,8 +173,34 @@
       if (main) main.src = t.dataset.full;
     });
   });
+
+  (function(){
+    var input = document.getElementById('ek-qty-input');
+    var dec = document.getElementById('ek-qty-decrease');
+    var inc = document.getElementById('ek-qty-increase');
+    if (!input || !dec || !inc) return;
+    dec.addEventListener('click', function(){
+      var v = parseInt(input.value, 10) || 1;
+      input.value = Math.max(1, v - 1);
+    });
+    inc.addEventListener('click', function(){
+      var v = parseInt(input.value, 10) || 1;
+      input.value = v + 1;
+    });
+    input.addEventListener('change', function(){
+      var v = parseInt(input.value, 10);
+      if (!v || v < 1) input.value = 1;
+    });
+  })();
 </script>
 
 {% schema %}
-{ "name": "Main Product", "settings": [] }
+{
+  "name": "Main Product",
+  "settings": [
+    { "type": "textarea", "id": "shipping_copy", "label": "Shipping & Returns copy", "info": "Leave blank to use default copy." },
+    { "type": "textarea", "id": "ingredients_copy", "label": "Ingredients & Materials copy", "info": "Leave blank to use default copy." },
+    { "type": "textarea", "id": "guarantee_copy", "label": "Guarantee copy", "info": "Leave blank to use default copy." }
+  ]
+}
 {% endschema %}

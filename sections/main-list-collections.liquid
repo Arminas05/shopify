@@ -1,0 +1,40 @@
+<div class="ek-list-collections ek-container">
+  <h1 class="ek-list-collections__title">All Collections</h1>
+  {% if collections.size > 0 %}
+    <ul class="ek-list-collections__grid">
+      {% for collection in collections %}
+        <li class="ek-list-collections__item">
+          <a href="{{ collection.url }}" class="ek-list-collections__link">
+            {% if collection.featured_image %}
+              <div class="ek-list-collections__media">
+                <img src="{{ collection.featured_image | image_url: width: 500 }}" alt="{{ collection.title | escape }}" loading="lazy">
+              </div>
+            {% endif %}
+            <span class="ek-list-collections__name">{{ collection.title }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No collections found.</p>
+  {% endif %}
+</div>
+
+<style>
+  .ek-list-collections{padding:48px 24px 80px;}
+  .ek-list-collections__title{text-align:center;font-size:36px;margin:0 0 36px;}
+  .ek-list-collections__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  @media (min-width:700px){.ek-list-collections__grid{grid-template-columns:repeat(3,1fr);}}
+  .ek-list-collections__link{text-decoration:none;color:inherit;display:block;text-align:center;}
+  .ek-list-collections__media{aspect-ratio:1/1;overflow:hidden;background:#efe9dd;border-radius:4px;margin-bottom:12px;}
+  .ek-list-collections__media img{width:100%;height:100%;object-fit:cover;}
+  .ek-list-collections__name{font-family:Helvetica,Arial,sans-serif;font-size:15px;}
+</style>
+
+{% schema %}
+{
+  "name": "List Collections",
+  "settings": [],
+  "presets": [{ "name": "List Collections" }]
+}
+{% endschema %}
