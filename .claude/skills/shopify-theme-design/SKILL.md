@@ -554,3 +554,16 @@ scrub vs buffer sponge, a 20-minute self-care Sunday routine.
   `img{max-width:100%}` overflow guard in theme.liquid + `min-width:0`
   on flex inputs. Only additive `@media` blocks — desktop CSS untouched.
   All section `{% schema %}` + template JSON re-validated.
+
+- 2026-07-04: Wrote a full canonical blog strategy at
+  `/home/user/shopify/marketing/blog-strategy.md` — supersedes the
+  "Organic marketing / SEO content plan" section above (kept here as
+  history, don't edit it further; update the new file instead). Key
+  change: reframes the topic backlog around the "EU bestie pamper-gift"
+  niche finding (occasion-first titles — "Exam Week Survival Kit"
+  instead of generic "gift ideas") rather than generic self-care
+  topics. Sets cadence at 1 post/week (not faster — thin/rushed posts
+  hurt a brand-new domain's GEO/SEO more than they help), defines 4
+  content pillars with a target mix, a 12-week calendar, and ties the
+  blog into the TikTok funnel as a distribution loop (clip ↔ post
+  cross-linking) rather than treating it as a standalone channel.
