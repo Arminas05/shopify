@@ -498,3 +498,25 @@ scrub vs buffer sponge, a 20-minute self-care Sunday routine.
   (policies), real founder/team bio + photography (About, hero,
   problem-solution still use Higgsfield CDN fallbacks), social URLs,
   logo image.
+
+- 2026-07-04: Created the missing `/pages/faq` page live via
+  `pageCreate` (title "FAQ", handle `faq`, `templateSuffix: "faq"` so
+  it picks up `templates/page.faq.json`, `isPublished: true`) — the
+  footer's "FAQ" quick link had been 404ing since no Page with that
+  handle existed in Admin yet (the theme template existed, but Shopify
+  pages are content records separate from theme templates — creating
+  the template alone never creates the page). **Lesson**: any footer/
+  nav link to `/pages/<handle>` needs the actual Page created in Admin
+  (or via `pageCreate`), not just a `templates/page.<handle>.json` file
+  in the repo — the two are independent and both required.
+  Confirmed via query that "About Us" was ALSO missing as a live Page
+  record (only "Contact" and an auto-created privacy-consent page
+  existed) — meaning `/pages/about-us`, the header/footer nav target,
+  was 404ing this entire time despite `sections/about-us.liquid` +
+  `templates/page.about-us.json` being fully built. This was likely
+  the real substance behind "About Us page needs fix" reports — not a
+  code bug, the page simply never existed live. Fixed via `pageCreate`
+  (title "About Us", handle `about-us`, `templateSuffix: "about-us"`,
+  published). **Any future new page-backed nav/footer link MUST be
+  paired with an actual `pageCreate` call — a `templates/page.<handle>.json`
+  file alone never creates the routable page.**
