@@ -302,3 +302,123 @@ that.
   (footer links to it, may not exist), and Settings → Policies still
   need publishing for the footer policy links to render (blocked on
   real business address/support email per earlier note).
+
+- 2026-07-04: User connected the theme live and caught a real bug via
+  screenshot: `sections/404.liquid` used `{% form 'search' %}` — not a
+  valid Shopify form type (`search` isn't in the valid-types list) —
+  causing a visible Liquid error on the live 404 page. Fixed by using
+  a plain `<form method="get" action="/search">` instead (matches the
+  pattern already used correctly in `sections/main-search.liquid`).
+  This prompted a full read-only Liquid audit across the repo, which
+  found two more real bugs (now fixed):
+  - `sections/bundle-upsell.liquid`: `all_products[section.settings.product]`
+    was wrong — a schema `"type": "product"` setting already returns
+    the full product object, so indexing `all_products` with it always
+    returned nil, silently hiding the bundle price/CTA whenever a
+    product was picked. Fixed: `{% assign p = section.settings.product %}`.
+  - `sections/main-product.liquid`: `{% form ..., id: 'product-form-{{ product.id }}' %}`
+    — Liquid tag string arguments aren't re-interpolated, so the form's
+    real DOM id was the literal string with unparsed `{{ }}` in it,
+    breaking `snippets/sticky-add-to-cart.liquid`'s `form="product-form-{{ product.id }}"`
+    reference (correctly interpolated there since it's in output
+    context, but pointing at a form id that never actually existed) —
+    the sticky mobile "Add to Cart" button silently did nothing. Fixed
+    by `{% assign ek_form_id = 'product-form-' | append: product.id %}`
+    then using `ek_form_id` in both the form tag and passing it to the
+    sticky snippet.
+  **Lesson for future sessions**: this theme was never rendered against
+  a live Shopify storefront before this point — treat any first live
+  connection as a real QA gate, not a formality; a JSON/schema-validity
+  check (which we did do) does NOT catch invalid Liquid tag arguments
+  or wrong object/filter usage, only a live render or careful manual
+  read does.
+
+- 2026-07-04: Also fixed — FAQ accordion was rendering as an empty
+  heading with zero Q&A items on the live homepage/product/FAQ pages
+  (user screenshot). Root cause: `templates/index.json`,
+  `templates/product.json`, `templates/page.faq.json` all referenced
+  `"faq": { "type": "faq-accordion" }` with no `"blocks"` — Shopify's
+  section-schema `"presets"` (which do define default blocks) only
+  apply when a merchant adds a fresh section via the theme editor's
+  "Add section" button; they do NOT auto-populate blocks for a section
+  instance already hard-coded into a template JSON file. Fixed by
+  explicitly adding the same 4 Q&A blocks (ingredients, returns,
+  shipping, gifting) to all 3 templates' `faq` section instance, plus
+  2 extra (international shipping, damaged order) on the dedicated FAQ
+  page. **Lesson**: any block-based section (`trust-bar`,
+  `social-proof`, `faq-accordion`) referenced in a template JSON MUST
+  have explicit `"blocks"`/`"block_order"` in that template — schema
+  `"settings"` defaults DO apply automatically without being restated,
+  but block instances never do. Double-check this pattern for any new
+  block-based section added to a template in the future.
+
+- 2026-07-04: Built remaining site infrastructure via 5 parallel
+  agents: (1) About Us rebuilt — CSS-only gradient hero fallback for
+  when no photo is uploaded yet, fixed a hardcoded `alt=""` bug, added
+  a pull-quote + 3-item values row; (2) full blog system —
+  `sections/main-blog.liquid`/`templates/blog.json` (listing, tag
+  filter, pagination), `sections/main-article.liquid`/`templates/article.json`
+  (post page, merchant-pickable related-product blocks, comment form
+  guarded by `blog.comments_enabled?`), `snippets/article-card.liquid`,
+  a "Blog" nav link in the header pointing at `/blogs/news` (default
+  Shopify blog handle — flag if the merchant renames the blog), and a
+  standalone `snippets/related-articles.liquid` (now wired into
+  `sections/main-product.liquid` below the cross-sell block, no-ops
+  safely if the blog has zero posts yet); (3) JSON-LD structured data —
+  site-wide `Organization`/`WebSite`+`SearchAction` in `layout/theme.liquid`
+  (also added the missing `<meta name="description">` tag using
+  `page_description`), `Product` schema on the product page,
+  `BreadcrumbList` on the collection page, `FAQPage` on the FAQ
+  accordion — all using `| json` for safe Liquid-to-JSON escaping;
+  (4) GEO — added root-level `llms.txt` summarizing the store for AI
+  answer engines; reviewed FAQ/product-accordion copy for direct-answer
+  structure (already fine, no changes needed); (5) organic marketing
+  plan researched (not yet executed) — see below.
+
+## Organic marketing / SEO content plan (researched 2026-07-04, not yet executed)
+
+10 blog post topics picked for realistic rankability on a brand-new
+domain (long-tail, buyer-intent-adjacent, "how to/does X work/X vs Y/
+under €N" patterns — NOT generic head terms): self-care gifts under
+€20, how to use a body buffer sponge, bath bomb vs body butter for dry
+skin, clay mask frequency, does pillow mist help sleep, gift box ideas
+under €25, lip balm ingredients to avoid, candle burn-time breakdown,
+body scrub vs buffer sponge, a 20-minute self-care Sunday routine. Each
+should internally link to 1-2 specific products + the main collection
+in the first ~150 words, not just a footer CTA.
+
+Internal linking structure: blog post → 1-2 products + collection;
+product page → 1 related blog post (`snippets/related-articles.liquid`,
+now wired in); collection page → 2-3 top posts (not yet built); About
+page → 2 posts; FAQ ↔ posts cross-link for depth. Hub-and-spoke: every
+post also links to one other post so nothing is orphaned.
+
+Voice/wording rules for future blog copy: open with a 2-3 sentence
+direct answer to the title's question (no throat-clearing); short
+sentences (12-18 words avg); first-person "we", concrete specifics
+(burn times, scent notes, texture) over generic adjectives; no listicle
+padding; banned phrases — "in today's fast-paced world", "unlock",
+"elevate your routine", "game-changer", fake urgency. Headings phrased
+as the actual question (helps both snippet ranking and GEO extraction).
+
+GEO tactics beyond the FAQPage/llms.txt already shipped: lead every
+post's first 40-60 words with a standalone, quotable direct answer;
+publish genuinely original specifics (exact burn times, ingredient
+sourcing/region, shelf life) that generic competitor content lacks;
+keep brand voice/facts consistent across About/blog/FAQ so AI engines
+cross-reference favorably.
+
+Realistic timeline (brand-new domain, no backlinks): indexation in
+weeks 1-4; first long-tail rankings (page 2-3) months 2-4; some reach
+page 1 by months 4-8 (AI-engine citations can land faster than blue-
+link rankings since GEO doesn't need domain authority the same way);
+organic becomes a meaningful-but-secondary channel by months 8-12+.
+Don't expect organic to replace TikTok/Meta as primary acquisition in
+year one.
+
+**Not yet done**: no actual blog posts have been written/published yet
+(only the template infrastructure exists) — next session should draft
+and publish the first 2-3 posts from the topic list above via
+`mcp__Shopify__graphql_mutation` (`articleCreate` — check schema first,
+no dedicated MCP tool exists for this) once a blog exists (`blogCreate`
+if `blogs.news` doesn't already exist by default).
