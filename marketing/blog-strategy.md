@@ -58,30 +58,39 @@ Target mix once the calendar is steady: ~50% occasion gift guides,
 
 ## 4. Topic backlog
 
-**Published (2026-07-04)** — written generically, not yet niche-tuned:
-1. 5 Self-Care Gifts Under €20
-2. How to Use a Body Buffer Sponge (And Why It Beats a Loofah)
-3. Lip Balm Ingredients to Avoid (And What We Use Instead)
+**All 13 published (2026-07-04)** — the full originally-planned
+backlog got written and published in one batch rather than spread
+across the 12-week cadence in §7. That cadence recommendation still
+stands for the NEXT batch (see §7) — this was a deliberate one-time
+front-load at the merchant's request, not a change to the steady-state
+pace going forward.
 
-**Next 8, reframed around the pamper-gift niche** (occasion-first
-titles convert better than the generic versions originally planned):
+1. 5 Self-Care Gifts Under €20 *(occasion, unreframed — written before the niche finding)*
+2. How to Use a Body Buffer Sponge (And Why It Beats a Loofah) *(how-to)*
+3. Lip Balm Ingredients to Avoid (And What We Use Instead) *(how-to)*
+4. Exam Week Survival Kit: 5 Self-Care Picks Under €20 *(occasion)*
+5. Galentine's Gifts Under €20 That Don't Look Cheap *(occasion)*
+6. The Sleepover Self-Care Kit: What to Pack for a Girls' Night In *(occasion)*
+7. Bath Bomb or Body Butter: Which One Should You Actually Gift? *(comparison)*
+8. How Long Does a Candle Actually Burn? A Real Burn-Time Breakdown *(how-to, GEO direct-answer format)*
+9. Does Pillow Mist Actually Help You Sleep? *(how-to, honest — no overclaiming a medical benefit)*
+10. The Post-Breakup Pamper Kit: 6 Small Things That Actually Help *(occasion, high emotional relevance)*
+11. What to Get Your Roommate for Her Birthday Under €25 *(occasion)*
+12. Body Scrub vs. Buffer Sponge: What's the Difference? *(comparison)*
+13. First Apartment Self-Care Starter Kit: What to Actually Buy *(occasion/life-stage, secondary audience)*
 
-4. Exam Week Survival Kit: 5 Self-Care Picks Under €20 *(occasion gift guide — reframe of the old "gift ideas" topic around exam season)*
-5. Galentine's Gifts Under €20 That Don't Look Cheap *(occasion gift guide)*
-6. The Sleepover Self-Care Kit: What to Pack for a Girls' Night In *(occasion gift guide)*
-7. Bath Bomb or Body Butter: Which One Should You Actually Gift? *(comparison, buyer-intent)*
-8. How Long Does a Candle Actually Burn? A Real Burn-Time Breakdown *(how-to/education, GEO-friendly direct-answer format)*
-9. Body Scrub vs. Buffer Sponge: What's the Difference? *(comparison)*
-10. Does Pillow Mist Actually Help You Sleep? *(education, honest answer — don't overclaim)*
-11. The Post-Breakup Pamper Kit: 6 Small Things That Actually Help *(occasion gift guide — high emotional relevance, low competition)*
+Mix achieved: 7 occasion guides, 4 how-to, 2 comparisons — close to
+the §3 target (slightly occasion-heavy, which is fine given that's
+the deliberate growth lever).
 
-**Ongoing backlog additions** (add as the calendar empties, don't
-write ahead of schedule — see §7 on why):
-- "What to Get Your Roommate for Her Birthday Under €25"
-- "First Apartment Self-Care Starter Kit" (life-stage, secondary
-  audience)
-- Seasonal: back-to-school (Aug/Sep), exam season (Dec/May-June),
-  Galentine's (Feb), Christmas gift guide (Nov)
+**Next backlog to write** (pull from here once new topics are wanted
+— don't write ahead of a real publishing cadence, see §7):
+- Seasonal: back-to-school (Aug/Sep), next exam season (Dec/May-June),
+  next Galentine's (Feb), Christmas gift guide (Nov)
+- A genuine UGC/community post once real customer photos/reviews
+  exist (Judge.me still not installed — see the theme-design skill)
+- "How to Layer Scents Without Them Clashing" (education)
+- "What Actually Counts as a Thoughtful Gift Under €15" (occasion, lower price point than the €20-25 posts above)
 
 ## 5. Internal linking structure
 
@@ -193,3 +202,19 @@ the funnel, not just existing).
   in `.claude/skills/shopify-theme-design/SKILL.md` — that entry stays
   as a historical record, this file is the canonical live strategy
   going forward.
+
+- 2026-07-04 (same day): At the merchant's request, wrote and
+  published all remaining 10 backlog topics in one batch (all 13 from
+  §4 are now live on `/blogs/news`), rather than spreading them across
+  the §7 weekly cadence. All grounded in real product names/prices/
+  descriptions (including actual burn-time figures pulled from product
+  copy for post #8). One duplicate publish happened due to a tool
+  permission-stream error that silently succeeded server-side before
+  erroring client-side (retried, creating "Body Scrub vs. Buffer
+  Sponge" twice) — caught by checking the live article list before
+  assuming a retry was safe, and the duplicate (handle suffixed `-1`)
+  was deleted via `articleDelete`. **Lesson**: after any tool-permission
+  error on a create mutation, verify via a read query whether it
+  actually landed before blindly retrying — these errors are client-
+  side stream failures, not reliable signals that the server-side
+  mutation didn't complete.
