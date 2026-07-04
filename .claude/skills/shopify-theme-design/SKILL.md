@@ -422,3 +422,35 @@ and publish the first 2-3 posts from the topic list above via
 `mcp__Shopify__graphql_mutation` (`articleCreate` — check schema first,
 no dedicated MCP tool exists for this) once a blog exists (`blogCreate`
 if `blogs.news` doesn't already exist by default).
+
+## Blog content — IMPORTANT finding + first posts published (2026-07-04)
+
+`blogs.news` (the default blog, id `gid://shopify/Blog/126421696852`)
+already contains **27 published articles, all leftover kitchen-
+organization content**, dated every 2-3 days from 2026-05-09 through
+2026-07-03 (the day before this session) — this cadence strongly
+suggests an auto-blogging app/subscription is (or was, very recently)
+still actively posting old-niche content on a schedule. **Do not
+assume this is empty** — check article count before writing about "no
+posts yet." User explicitly said to KEEP the existing kitchen posts
+(don't unpublish/delete) and just add new self-care content alongside
+them going forward — respect that; do not revisit removing them
+without being asked again. If new unwanted kitchen-topic posts keep
+appearing on their own, that confirms an active app is still running —
+worth checking Settings → Apps for an auto-blog/content-generator app
+still configured for the old niche.
+
+Published the first 3 self-care posts per the plan above (real
+products/prices, working internal links to `/products/<handle>` +
+`/collections/self-care-essentials`, `author: "Effortless Kitchen Co"`,
+tagged, `isPublished: true`):
+- "5 Self-Care Gifts Under €20" (handle `5-self-care-gifts-under-20`)
+- "How to Use a Body Buffer Sponge (And Why It Beats a Loofah)"
+  (handle `how-to-use-a-body-buffer-sponge-and-why-it-beats-a-loofah`)
+- "Lip Balm Ingredients to Avoid (And What We Use Instead)"
+  (handle `lip-balm-ingredients-to-avoid-and-what-we-use-instead`)
+
+Remaining topics from the original 10 still to write: bath bomb vs
+body butter for dry skin, clay mask frequency, does pillow mist help
+sleep, gift box ideas under €25, candle burn-time breakdown, body
+scrub vs buffer sponge, a 20-minute self-care Sunday routine.
