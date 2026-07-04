@@ -44,8 +44,8 @@
       {% unless product.has_only_default_variant %}
         <div class="ek-product__variants">
           {% for option in product.options_with_values %}
-            <label class="ek-product__option-label">{{ option.name }}</label>
-            <select name="options[{{ option.name | escape }}]" class="ek-product__option-select">
+            <label class="ek-product__option-label" for="ek-option-{{ forloop.index }}">{{ option.name }}</label>
+            <select id="ek-option-{{ forloop.index }}" data-ek-option-index="{{ forloop.index0 }}" class="ek-product__option-select">
               {% for value in option.values %}
                 <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
               {% endfor %}
@@ -54,7 +54,7 @@
         </div>
       {% endunless %}
 
-      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-ek-variant-id>
 
       <div class="ek-product__qty">
         <label class="ek-product__option-label" for="ek-qty-input">Quantity</label>
@@ -76,6 +76,7 @@
       <p>✓ 30-Day Guarantee</p>
       <p>✓ Free Shipping Over €35</p>
       <p>✓ Ships within 1-2 business days</p>
+      <p>🔒 Secure checkout &middot; EU 14-day right of withdrawal</p>
     </div>
 
     <div class="ek-product__accordion">
@@ -113,7 +114,7 @@
           {% if section.settings.guarantee_copy != blank %}
             <p>{{ section.settings.guarantee_copy }}</p>
           {% else %}
-            <p>Love it or your money back. If your order doesn't meet expectations within 30 days, reach out and we'll make it right — no hassle.</p>
+            <p>Love it or your money back. If your order doesn't meet expectations within 30 days, reach out and we'll make it right — no hassle. This sits on top of your statutory EU 14-day right of withdrawal, which we honor in full.</p>
           {% endif %}
         </div>
       </details>
@@ -141,7 +142,7 @@
   .ek-product__title{font-size:30px;margin:0 0 8px;}
   .ek-product__price{font-size:22px;color:var(--ek-wood);font-weight:bold;margin:0 0 8px;font-family:Helvetica,Arial,sans-serif;}
   .ek-product__rating{color:var(--ek-wood);font-family:Helvetica,Arial,sans-serif;font-size:14px;margin:0 0 20px;letter-spacing:1px;}
-  .ek-product__rating span{color:#777;margin-left:6px;letter-spacing:normal;}
+  .ek-product__rating span{color:#6b6b63;margin-left:6px;letter-spacing:normal;}
   .ek-product__description{line-height:1.7;margin-bottom:24px;}
   .ek-product__option-label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;margin-bottom:6px;}
   .ek-product__option-select{display:block;margin-bottom:16px;padding:10px;border:1px solid #e7e1d4;border-radius:4px;min-width:200px;}
@@ -194,6 +195,33 @@
       var v = parseInt(input.value, 10);
       if (!v || v < 1) input.value = 1;
     });
+  })();
+
+  // Keep the hidden variant id in sync with the option selects, so the
+  // correct variant is added to cart (options[...] selects alone are not
+  // read by /cart/add).
+  (function(){
+    var selects = document.querySelectorAll('[data-ek-option-index]');
+    if (!selects.length) return;
+    var variants = {{ product.variants | json }};
+    var idInput = document.querySelector('[data-ek-variant-id]');
+    var addBtn = document.querySelector('.ek-product__add');
+    function sync(){
+      var chosen = [];
+      selects.forEach(function(s){ chosen[parseInt(s.dataset.ekOptionIndex, 10)] = s.value; });
+      var match = variants.find(function(v){
+        return v.options.every(function(opt, i){ return opt === chosen[i]; });
+      });
+      if (!match) return;
+      if (idInput) idInput.value = match.id;
+      if (addBtn) {
+        addBtn.disabled = !match.available;
+        addBtn.textContent = match.available
+          ? 'Add to Cart — ' + '{{ cart.currency.symbol | default: "€" }}' + (match.price / 100).toFixed(2)
+          : 'Sold Out';
+      }
+    }
+    selects.forEach(function(s){ s.addEventListener('change', sync); });
   })();
 </script>
 

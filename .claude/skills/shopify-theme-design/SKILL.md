@@ -454,3 +454,47 @@ Remaining topics from the original 10 still to write: bath bomb vs
 body butter for dry skin, clay mask frequency, does pillow mist help
 sleep, gift box ideas under €25, candle burn-time breakdown, body
 scrub vs buffer sponge, a 20-minute self-care Sunday routine.
+
+- 2026-07-04 (trust & connection audit, full theme pass): Re-verified all
+  previously-logged fixes still in place (404 search form, bundle-upsell
+  product lookup, product-form id, FAQ template blocks). New REAL Liquid
+  bugs found and fixed:
+  - `snippets/product-recommendations.liquid` used `{% recommendations %}`
+    — not a valid theme Liquid tag (the recommendations object only exists
+    in sections rendered via the recommendations endpoint) → live Liquid
+    error below every product page. Rewritten as an honest same-collection
+    "You Might Also Like" (first collection, excludes current product,
+    max 4).
+  - `sections/main-collection.liquid` used a nonexistent `params` object
+    (4 places) — theme Liquid cannot read query strings, so the type
+    filter pills silently never filtered and "All" was never marked
+    active correctly. Replaced with client-side JS filtering
+    (URLSearchParams + `data-ek-product-type` on grid cells, active-pill
+    toggle, empty-state, sort form preserves ?type=).
+  - `sections/main-article.liquid` used `| pluralize` — not a Shopify
+    filter → would render a Liquid error in the comments heading.
+    Replaced with an `{% if != 1 %}s{% endif %}`.
+  - `sections/main-product.liquid`: variant option selects were named
+    `options[...]` but never updated the hidden `id` input → multi-variant
+    products always added the first variant. Added JS variant matcher
+    (`product.variants | json`) that syncs id, availability, and button
+    price on select change.
+  Trust/honesty fixes: replaced fabricated "Loved by Thousands" trust-bar
+  item with "🔒 Secure Checkout" (index.json, product.json, trust-bar
+  preset); FAQ "gift note at checkout" claim (feature doesn't exist)
+  reworded honestly; EU 14-day right of withdrawal now mentioned in FAQ
+  return answer (all 3 templates + preset), product-page trust block, and
+  guarantee accordion default; cart drawer got a secure-checkout/guarantee
+  micro-line under the Checkout button; faq-accordion block schema
+  defaults were still kitchen-era ("damage my cabinets") — updated to spa
+  copy. A11y/polish: contact form inputs now have proper label[for]/id +
+  autocomplete; problem-solution image alt now falls back to the heading;
+  low-contrast small text lifted (#9a9186→#7d766c, #777/#888/#999→#6b6b63)
+  across article/blog/cart/product/social-proof. Reviews metafield block
+  on the product page confirmed to degrade gracefully (guarded, no fake
+  stars — Judge.me still not installed). All template JSON + section
+  schemas re-validated.
+  Still blocked on merchant: real business address/phone + support email
+  (policies), real founder/team bio + photography (About, hero,
+  problem-solution still use Higgsfield CDN fallbacks), social URLs,
+  logo image.

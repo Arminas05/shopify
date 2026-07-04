@@ -26,6 +26,7 @@
         <span data-ek-cart-subtotal>{{ cart.total_price | money }}</span>
       </div>
       <a href="/checkout" class="ek-btn ek-cart-drawer__checkout">Checkout</a>
+      <p class="ek-cart-drawer__trust">🔒 Secure checkout &middot; 30-day guarantee &middot; Free shipping over €35</p>
     </div>
   </div>
 </div>
@@ -56,11 +57,12 @@
   .ek-cart-drawer__item-price{color:var(--ek-wood);margin-top:4px;}
   .ek-cart-drawer__item-qty{display:flex;align-items:center;gap:8px;margin-top:8px;}
   .ek-cart-drawer__item-qty button{width:24px;height:24px;border:1px solid var(--ek-charcoal);background:none;cursor:pointer;border-radius:2px;}
-  .ek-cart-drawer__item-remove{background:none;border:none;text-decoration:underline;font-size:12px;cursor:pointer;color:#999;margin-top:6px;}
-  .ek-cart-drawer__empty{padding:40px 0;text-align:center;color:#888;}
+  .ek-cart-drawer__item-remove{background:none;border:none;text-decoration:underline;font-size:12px;cursor:pointer;color:#6b6b63;margin-top:6px;}
+  .ek-cart-drawer__empty{padding:40px 0;text-align:center;color:#6b6b63;}
   .ek-cart-drawer__footer{padding:16px 20px 20px;border-top:1px solid #e7e1d4;}
   .ek-cart-drawer__subtotal{display:flex;justify-content:space-between;font-size:16px;margin-bottom:14px;color:var(--ek-charcoal);}
   .ek-cart-drawer__checkout{display:block;text-align:center;width:100%;box-sizing:border-box;}
+  .ek-cart-drawer__trust{margin:10px 0 0;text-align:center;font-size:11px;letter-spacing:.02em;color:#5c564a;}
 </style>
 
 <script>

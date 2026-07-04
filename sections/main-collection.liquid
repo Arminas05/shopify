@@ -15,20 +15,22 @@
 
   <div class="ek-collection-page__toolbar">
     {% if collection.all_types.size > 0 %}
-      <div class="ek-filter-pills">
-        <a href="{{ collection.url }}" class="ek-filter-pill{% if params.type == blank %} ek-filter-pill--active{% endif %}">All</a>
+      {%- comment -%}
+        Type filtering happens client-side (JS reads the ?type= query param) —
+        theme Liquid has no `params` object and cannot read query strings.
+      {%- endcomment -%}
+      <div class="ek-filter-pills" data-ek-filter-pills>
+        <a href="{{ collection.url }}" class="ek-filter-pill ek-filter-pill--active" data-ek-filter-type="">All</a>
         {% for type in collection.all_types %}
           {% if type != blank %}
-            <a href="{{ collection.url }}?type={{ type | url_param_escape }}" class="ek-filter-pill{% if params.type == type %} ek-filter-pill--active{% endif %}">{{ type }}</a>
+            <a href="{{ collection.url }}?type={{ type | url_param_escape }}" class="ek-filter-pill" data-ek-filter-type="{{ type | escape }}">{{ type }}</a>
           {% endif %}
         {% endfor %}
       </div>
     {% endif %}
 
     <form method="get" action="{{ collection.url }}" class="ek-sort-form">
-      {% if params.type %}
-        <input type="hidden" name="type" value="{{ params.type }}">
-      {% endif %}
+      <input type="hidden" name="type" value="" data-ek-sort-type disabled>
       <label for="ek-sort-by" class="ek-sort-form__label">Sort by</label>
       <select name="sort_by" id="ek-sort-by" class="ek-sort-form__select" onchange="this.form.submit()">
         <option value="manual" {% if collection.sort_by == "manual" %}selected{% endif %}>Featured</option>
@@ -44,23 +46,18 @@
   </div>
 
   {% paginate collection.products by 24 %}
-    {% assign filter_type = params.type %}
-    {% assign visible_count = 0 %}
     {% if collection.products.size > 0 %}
-      <div class="ek-collection-page__grid">
+      <div class="ek-collection-page__grid" data-ek-product-grid>
         {% for product in collection.products %}
-          {% if filter_type == blank or product.type == filter_type %}
-            {% assign visible_count = visible_count | plus: 1 %}
+          <div class="ek-collection-page__cell" data-ek-product-type="{{ product.type | escape }}">
             {% render 'product-card', product: product %}
-          {% endif %}
+          </div>
         {% endfor %}
       </div>
-      {% if visible_count == 0 %}
-        <div class="ek-collection-page__empty">
-          <p>No products match "{{ filter_type }}" on this page. Try another filter or page.</p>
-          <a href="{{ collection.url }}" class="ek-btn">Clear Filter</a>
-        </div>
-      {% endif %}
+      <div class="ek-collection-page__empty" data-ek-filter-empty hidden>
+        <p>No products match that filter on this page. Try another filter or page.</p>
+        <a href="{{ collection.url }}" class="ek-btn">Clear Filter</a>
+      </div>
 
       {% if paginate.pages > 1 %}
         <nav class="ek-pagination" aria-label="pagination">
@@ -113,7 +110,33 @@
   .ek-pagination__current{padding:6px 10px;font-weight:bold;color:var(--ek-wood);}
   .ek-collection-page__empty{text-align:center;padding:60px 20px;font-family:Helvetica,Arial,sans-serif;color:#5c564a;}
   .ek-collection-page__empty p{margin-bottom:20px;}
+  .ek-collection-page__cell{display:flex;flex-direction:column;}
+  .ek-collection-page__cell[hidden],.ek-collection-page__empty[hidden]{display:none !important;}
+  .ek-collection-page__cell .ek-product-card{flex:1;}
 </style>
+
+<script>
+(function(){
+  // Client-side product-type filter driven by the ?type= query param.
+  var type = new URLSearchParams(window.location.search).get('type') || '';
+  var pills = document.querySelectorAll('[data-ek-filter-type]');
+  pills.forEach(function(pill){
+    pill.classList.toggle('ek-filter-pill--active', (pill.getAttribute('data-ek-filter-type') || '') === type);
+  });
+  var sortTypeInput = document.querySelector('[data-ek-sort-type]');
+  if (sortTypeInput && type) { sortTypeInput.value = type; sortTypeInput.disabled = false; }
+  if (!type) return;
+  var cells = document.querySelectorAll('[data-ek-product-type]');
+  var visible = 0;
+  cells.forEach(function(cell){
+    var match = cell.getAttribute('data-ek-product-type') === type;
+    cell.hidden = !match;
+    if (match) visible++;
+  });
+  var emptyEl = document.querySelector('[data-ek-filter-empty]');
+  if (emptyEl) emptyEl.hidden = visible > 0;
+})();
+</script>
 
 {% schema %}
 {

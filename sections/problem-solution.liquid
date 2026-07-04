@@ -1,9 +1,9 @@
 <div class="ek-problem-solution ek-container">
   <div class="ek-problem-solution__media">
     {% if section.settings.image %}
-      <img src="{{ section.settings.image | image_url: width: 900 }}" alt="" loading="lazy">
+      <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
     {% else %}
-      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140814_0a5f0688-117f-4a4c-b338-7ac0ffe1c28b.png" alt="" loading="lazy">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AqA1GU6383BM2f5IC8qOQYGpC0/hf_20260629_140814_0a5f0688-117f-4a4c-b338-7ac0ffe1c28b.png" alt="{{ section.settings.heading | escape }}" loading="lazy">
     {% endif %}
   </div>
   <div class="ek-problem-solution__copy">
