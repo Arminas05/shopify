@@ -1,17 +1,1 @@
-[
-  {
-    "name": "theme_info",
-    "theme_name": "Effortless Kitchen — High Conversion",
-    "theme_version": "1.0.0",
-    "theme_author": "Effortless Kitchen Co"
-  },
-  {
-    "name": "Colors",
-    "settings": [
-      { "type": "color", "id": "color_sage", "label": "Sage", "default": "#8a9a7e" },
-      { "type": "color", "id": "color_cream", "label": "Cream", "default": "#f7f3ec" },
-      { "type": "color", "id": "color_wood", "label": "Wood accent", "default": "#a9805a" },
-      { "type": "color", "id": "color_charcoal", "label": "Charcoal", "default": "#2b2b28" }
-    ]
-  }
-]
+[]
