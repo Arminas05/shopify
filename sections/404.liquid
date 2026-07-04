@@ -3,12 +3,11 @@
   <h1 class="ek-404__heading">{{ section.settings.heading }}</h1>
   <p class="ek-404__body">{{ section.settings.body }}</p>
 
-  {% form 'search' %}
-    <div class="ek-404__search">
-      <input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" aria-label="Search">
-      <button type="submit" class="ek-btn">Search</button>
-    </div>
-  {% endform %}
+  <form method="get" action="/search" role="search" class="ek-404__search">
+    <input type="hidden" name="type" value="product">
+    <input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" aria-label="Search">
+    <button type="submit" class="ek-btn">Search</button>
+  </form>
 
   <div class="ek-404__actions">
     <a href="/collections/self-care-essentials" class="ek-btn">Shop Self-Care Essentials</a>

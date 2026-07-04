@@ -1,0 +1,30 @@
+{%- comment -%}
+  Reusable blog article card. Usage: {% render 'article-card', article: article %}
+  Mirrors the visual pattern from snippets/product-card.liquid for consistency.
+{%- endcomment -%}
+<div class="ek-article-card">
+  <a href="{{ article.url }}" class="ek-article-card__link">
+    <div class="ek-article-card__media">
+      {% if article.image %}
+        <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.title | escape }}" loading="lazy" width="600" height="400">
+      {% endif %}
+    </div>
+    <p class="ek-article-card__meta">
+      {{ article.published_at | date: "%B %d, %Y" }}
+      {% if article.author %} · {{ article.author }}{% endif %}
+    </p>
+    <p class="ek-article-card__title">{{ article.title }}</p>
+    <p class="ek-article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+  </a>
+</div>
+
+<style>
+  .ek-article-card{text-decoration:none;color:inherit;display:flex;flex-direction:column;}
+  .ek-article-card__link{text-decoration:none;color:inherit;display:block;}
+  .ek-article-card__media{position:relative;aspect-ratio:3/2;overflow:hidden;background:#efe9dd;border-radius:4px;margin-bottom:12px;}
+  .ek-article-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+  .ek-article-card:hover .ek-article-card__media img{transform:scale(1.04);}
+  .ek-article-card__meta{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#9a9186;font-family:Helvetica,Arial,sans-serif;margin:0 0 6px;}
+  .ek-article-card__title{font-family:Georgia,'Times New Roman',serif;font-size:18px;margin:0 0 8px;color:var(--ek-charcoal);}
+  .ek-article-card__excerpt{font-size:14px;line-height:1.6;color:#4a4a45;font-family:Helvetica,Arial,sans-serif;margin:0;}
+</style>

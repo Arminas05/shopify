@@ -4,7 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
   {{ content_for_header }}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }}
+      {% if settings.logo %},
+      "logo": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
+      {% endif %}
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ shop.url | append: "/search?q={search_term_string}" | json }},
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
   <style>
     :root{
       --ek-sage:#8a9a7e;

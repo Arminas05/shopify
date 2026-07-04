@@ -1,0 +1,160 @@
+{%- comment -%}
+  Individual blog post page. Featured image, title, meta, full content, then a
+  merchant-editable "You might also like" internal-linking block (hand-picked
+  products via schema blocks), an optional comment form, and plain share links.
+{%- endcomment -%}
+
+<article class="ek-article ek-container">
+  {% if article.image %}
+    <div class="ek-article__hero">
+      <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.title | escape }}" width="1600" height="700">
+    </div>
+  {% endif %}
+
+  <header class="ek-article__header">
+    <h1 class="ek-article__title">{{ article.title }}</h1>
+    <p class="ek-article__meta">
+      {{ article.published_at | date: "%B %d, %Y" }}
+      {% if article.author %} · By {{ article.author }}{% endif %}
+    </p>
+    {% if article.tags.size > 0 %}
+      <div class="ek-article__tags">
+        {% for tag in article.tags %}
+          <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="ek-article__tag">{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="ek-article__content">
+    {{ article.content }}
+  </div>
+
+  <div class="ek-article__share">
+    <span class="ek-article__share-label">Share:</span>
+    <a href="https://twitter.com/intent/tweet?text={{ article.title | url_encode }}&url={{ shop.url | append: article.url | url_encode }}" target="_blank" rel="noopener">Twitter</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url | append: article.url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="mailto:?subject={{ article.title | url_encode }}&body={{ shop.url | append: article.url | url_encode }}">Email</a>
+  </div>
+
+  {%- comment -%} You might also like — internal linking / conversion block {%- endcomment -%}
+  {% if section.blocks.size > 0 %}
+    <div class="ek-article__related">
+      <h2 class="ek-article__related-heading">{{ section.settings.related_heading | default: "You Might Also Like" }}</h2>
+      <div class="ek-article__related-grid">
+        {% for block in section.blocks %}
+          {% assign related_product = block.settings.product %}
+          {% if related_product != blank %}
+            {% render 'product-card', product: related_product %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="ek-article__cta">
+      <p>Ready to bring a little more calm into your routine?</p>
+      <a href="/collections/self-care-essentials" class="ek-btn">Shop Self-Care Essentials</a>
+    </div>
+  {% endif %}
+
+  {% if blog.comments_enabled? %}
+    <div class="ek-article__comments">
+      <h2 class="ek-article__comments-heading">
+        {{ article.comments_count }} Comment{{ article.comments_count | pluralize }}
+      </h2>
+
+      {% for comment in article.comments %}
+        <div class="ek-article__comment">
+          <p class="ek-article__comment-author">{{ comment.author }}</p>
+          <p class="ek-article__comment-date">{{ comment.created_at | date: "%B %d, %Y" }}</p>
+          <div class="ek-article__comment-content">{{ comment.content }}</div>
+        </div>
+      {% endfor %}
+
+      {% form 'new_comment', article %}
+        {% if form.posted_successfully? %}
+          <p class="ek-article__comment-success">
+            {% if blog.moderated? %}
+              Your comment has been submitted and is awaiting approval.
+            {% else %}
+              Thanks — your comment has been posted!
+            {% endif %}
+          </p>
+        {% endif %}
+        {% if form.errors %}
+          <div class="ek-article__comment-errors">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        <div class="ek-article__comment-field">
+          <label for="CommentAuthor">Name</label>
+          <input type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" required>
+        </div>
+        <div class="ek-article__comment-field">
+          <label for="CommentEmail">Email</label>
+          <input type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" required>
+        </div>
+        <div class="ek-article__comment-field">
+          <label for="CommentBody">Comment</label>
+          <textarea id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="ek-btn">Post Comment</button>
+      {% endform %}
+    </div>
+  {% endif %}
+</article>
+
+<style>
+  .ek-article{padding:48px 24px 72px;max-width:760px;margin:0 auto;}
+  .ek-article__hero{margin-bottom:32px;border-radius:4px;overflow:hidden;}
+  .ek-article__hero img{width:100%;height:auto;display:block;object-fit:cover;}
+  .ek-article__header{text-align:center;margin-bottom:32px;}
+  .ek-article__title{font-family:Georgia,'Times New Roman',serif;font-size:38px;margin:0 0 12px;color:var(--ek-charcoal);}
+  .ek-article__meta{font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#9a9186;margin:0 0 12px;}
+  .ek-article__tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .ek-article__tag{font-family:Helvetica,Arial,sans-serif;font-size:11px;text-transform:uppercase;color:var(--ek-sage);text-decoration:none;border:1px solid #e7e1d4;border-radius:20px;padding:4px 10px;}
+  .ek-article__content{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.75;color:#2f2f2c;}
+  .ek-article__content img{max-width:100%;height:auto;border-radius:4px;}
+  .ek-article__share{margin-top:40px;padding-top:24px;border-top:1px solid #e7e1d4;font-family:Helvetica,Arial,sans-serif;font-size:14px;}
+  .ek-article__share-label{font-weight:bold;margin-right:10px;}
+  .ek-article__share a{color:var(--ek-charcoal);text-decoration:none;margin-right:14px;}
+  .ek-article__share a:hover{color:var(--ek-sage);}
+  .ek-article__related{margin-top:56px;padding-top:40px;border-top:1px solid #e7e1d4;}
+  .ek-article__related-heading{font-family:Georgia,'Times New Roman',serif;font-size:26px;text-align:center;margin:0 0 28px;color:var(--ek-charcoal);}
+  .ek-article__related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .ek-article__cta{margin-top:56px;padding:40px 24px;text-align:center;background:var(--ek-cream);border-radius:6px;}
+  .ek-article__cta p{font-family:Georgia,'Times New Roman',serif;font-size:20px;margin:0 0 18px;color:var(--ek-charcoal);}
+  .ek-article__comments{margin-top:56px;padding-top:40px;border-top:1px solid #e7e1d4;font-family:Helvetica,Arial,sans-serif;}
+  .ek-article__comments-heading{font-family:Georgia,'Times New Roman',serif;font-size:24px;margin:0 0 24px;}
+  .ek-article__comment{padding:16px 0;border-bottom:1px solid #eee2d4;}
+  .ek-article__comment-author{font-weight:bold;margin:0;}
+  .ek-article__comment-date{font-size:12px;color:#9a9186;margin:2px 0 8px;}
+  .ek-article__comment-success{color:var(--ek-sage);font-weight:bold;}
+  .ek-article__comment-errors{color:#b3413b;margin-bottom:16px;}
+  .ek-article__comment-field{margin-bottom:16px;display:flex;flex-direction:column;gap:6px;}
+  .ek-article__comment-field input,.ek-article__comment-field textarea{padding:10px;border:1px solid #e7e1d4;border-radius:4px;font-family:inherit;font-size:14px;}
+
+  @media (max-width: 700px){
+    .ek-article__title{font-size:28px;}
+    .ek-article__related-grid{grid-template-columns:1fr;}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main Article",
+  "settings": [
+    { "type": "text", "id": "related_heading", "label": "Related products heading", "default": "You Might Also Like" }
+  ],
+  "blocks": [
+    {
+      "type": "related_product",
+      "name": "Related product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}
