@@ -7,7 +7,7 @@
       <h2>{{ section.settings.heading }}</h2>
       <p>{{ section.settings.body }}</p>
       {% if section.settings.product != blank %}
-        {% assign p = all_products[section.settings.product] %}
+        {% assign p = section.settings.product %}
         {% if p %}
           <p class="ek-bundle-upsell__price">{{ p.price | money }}</p>
           <a href="{{ p.url }}" class="ek-btn">{{ section.settings.button_label }}</a>

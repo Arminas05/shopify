@@ -1,0 +1,39 @@
+{%- comment -%}
+  Standalone internal-linking snippet: shows 2-3 recent blog posts.
+  Not yet wired into any section — render from a product/blog context later, e.g.:
+    {% render 'related-articles', blog: blogs.news, count: 3 %}
+  Params:
+    blog  - optional Blog object; defaults to blogs.news (the default blog handle)
+    count - optional number of articles to show (default 3)
+{%- endcomment -%}
+{%- liquid
+  assign ra_blog = blog | default: blogs.news
+  assign ra_count = count | default: 3
+-%}
+
+{% if ra_blog and ra_blog.articles.size > 0 %}
+  <div class="ek-related-articles">
+    <h2 class="ek-related-articles__heading">From the Journal</h2>
+    <div class="ek-related-articles__list">
+      {% for article in ra_blog.articles limit: ra_count %}
+        <a href="{{ article.url }}" class="ek-related-articles__item">
+          {% if article.image %}
+            <img src="{{ article.image | image_url: width: 300 }}" alt="{{ article.title | escape }}" loading="lazy" width="300" height="200">
+          {% endif %}
+          <span class="ek-related-articles__title">{{ article.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <style>
+    .ek-related-articles{padding:32px 0;}
+    .ek-related-articles__heading{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 20px;color:var(--ek-charcoal);}
+    .ek-related-articles__list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .ek-related-articles__item{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;}
+    .ek-related-articles__item img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;background:#efe9dd;}
+    .ek-related-articles__title{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:var(--ek-charcoal);}
+
+    @media (max-width: 700px){ .ek-related-articles__list{grid-template-columns:1fr;} }
+  </style>
+{% endif %}

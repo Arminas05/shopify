@@ -39,7 +39,8 @@
 
     <div class="ek-product__description">{{ product.description }}</div>
 
-    {% form 'product', product, id: 'product-form-{{ product.id }}' %}
+    {% assign ek_form_id = 'product-form-' | append: product.id %}
+    {% form 'product', product, id: ek_form_id %}
       {% unless product.has_only_default_variant %}
         <div class="ek-product__variants">
           {% for option in product.options_with_values %}
