@@ -106,7 +106,7 @@
   .ek-footer__social a:hover{border-color:var(--ek-sage);color:var(--ek-sage);}
   .ek-footer__newsletter-row{display:flex;gap:8px;margin-top:10px;}
   .ek-footer__newsletter-row input{
-    flex:1;padding:12px;border:1px solid #5a5a54;background:#3a3a35;color:#fff;border-radius:2px;font-size:14px;
+    flex:1;min-width:0;padding:12px;border:1px solid #5a5a54;background:#3a3a35;color:#fff;border-radius:2px;font-size:16px;
   }
   .ek-footer__newsletter-row .ek-btn{padding:12px 20px;font-size:12px;white-space:nowrap;}
   .ek-footer__newsletter-success{color:var(--ek-sage);}
@@ -120,7 +120,11 @@
     .ek-footer__grid{grid-template-columns:1fr 1fr;}
   }
   @media (max-width: 560px) {
-    .ek-footer__grid{grid-template-columns:1fr;}
+    .ek-footer{padding-top:40px;}
+    .ek-footer__grid{grid-template-columns:1fr;gap:28px;padding-bottom:28px;}
+    .ek-footer__social a{width:44px;height:44px;font-size:12px;}
+    .ek-footer__col a{display:inline-block;padding:4px 0;}
+    .ek-footer__trust{gap:14px 20px;}
   }
 </style>
 

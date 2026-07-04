@@ -55,6 +55,12 @@
   @media (min-width:1000px){.ek-collection-page__grid{grid-template-columns:repeat(4,1fr);}}
   .ek-collection-page__empty{text-align:center;padding:60px 20px;font-family:Helvetica,Arial,sans-serif;color:#5c564a;}
   .ek-collection-page__empty p{margin-bottom:20px;}
+
+  @media (max-width:600px){
+    .ek-search-page{padding:28px 16px 56px;}
+    .ek-search-page__title{font-size:28px;margin-bottom:16px;}
+    .ek-search-form__input{font-size:16px;min-width:0;} /* 16px prevents iOS focus auto-zoom */
+  }
 </style>
 
 {% schema %}

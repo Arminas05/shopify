@@ -31,8 +31,12 @@
   .ek-contact__alt{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#6b6b63;margin:0 0 28px;}
   .ek-contact__alt a{color:#8a9a7e;}
   .ek-contact label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;margin:16px 0 6px;}
-  .ek-contact input,.ek-contact textarea{width:100%;padding:10px;border:1px solid #e7e1d4;border-radius:4px;font-family:inherit;box-sizing:border-box;}
+  .ek-contact input,.ek-contact textarea{width:100%;padding:12px 10px;border:1px solid #e7e1d4;border-radius:4px;font-family:inherit;font-size:16px;box-sizing:border-box;} /* 16px prevents iOS focus auto-zoom */
   .ek-contact button{margin-top:20px;}
+  @media (max-width:600px){
+    .ek-contact{padding:36px 16px;}
+    .ek-contact__heading{font-size:26px;}
+  }
 </style>
 
 {% schema %}

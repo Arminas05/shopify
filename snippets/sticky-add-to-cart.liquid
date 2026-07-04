@@ -8,9 +8,14 @@
 </div>
 
 <style>
-  .ek-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:#fff;border-top:1px solid #e7e1d4;padding:12px 20px;align-items:center;justify-content:space-between;box-shadow:0 -4px 12px rgba(0,0,0,.08);}
-  @media (max-width:768px){ .ek-sticky-cta{display:flex;} }
-  .ek-sticky-cta__title{display:block;font-size:13px;font-family:Helvetica,Arial,sans-serif;}
+  .ek-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:#fff;border-top:1px solid #e7e1d4;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -4px 12px rgba(0,0,0,.08);}
+  @media (max-width:768px){
+    .ek-sticky-cta{display:flex;}
+    /* Reserve space so the fixed bar never covers page-bottom content/footer links */
+    body{padding-bottom:76px;}
+  }
+  .ek-sticky-cta__info{min-width:0;}
+  .ek-sticky-cta__title{display:block;font-size:13px;font-family:Helvetica,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ek-sticky-cta__price{display:block;font-weight:bold;color:var(--ek-wood);}
-  .ek-sticky-cta .ek-btn{padding:10px 22px;font-size:13px;}
+  .ek-sticky-cta .ek-btn{padding:13px 22px;font-size:13px;flex-shrink:0;}
 </style>

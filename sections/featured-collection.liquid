@@ -32,6 +32,11 @@
   .ek-product-card:hover .ek-product-card__media img{transform:scale(1.04);}
   .ek-product-card__title{font-size:15px;margin:0 0 4px;font-family:Helvetica,Arial,sans-serif;}
   .ek-product-card__price{margin:0;color:var(--ek-wood);font-weight:bold;font-family:Helvetica,Arial,sans-serif;}
+  @media (max-width:600px){
+    .ek-collection{padding:40px 16px;}
+    .ek-collection__heading{font-size:24px;margin-bottom:24px;}
+    .ek-collection__grid{grid-template-columns:repeat(2,1fr);gap:20px 14px;} /* auto-fit collapsed to 1-up on phones; 2-up matches the collection page */
+  }
 </style>
 
 {% schema %}

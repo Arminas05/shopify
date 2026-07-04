@@ -55,8 +55,13 @@
     border:1px solid #e7e1d4;
     border-radius:4px;
     font-family:inherit;
-    font-size:15px;
+    font-size:16px; /* prevents iOS focus auto-zoom */
     background:var(--ek-cream,#f7f3ec);
+    min-width:0;
+  }
+  @media (max-width:600px){
+    .ek-404{padding:48px 16px;}
+    .ek-404__heading{font-size:28px;}
   }
   .ek-404__actions{
     display:flex;

@@ -68,7 +68,13 @@
   .ek-blog__page-current{padding:6px 10px;font-weight:bold;color:var(--ek-wood);}
 
   @media (max-width: 900px){ .ek-blog__grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width: 600px){ .ek-blog__grid{grid-template-columns:1fr;} }
+  @media (max-width: 600px){
+    .ek-blog{padding:28px 16px 56px;}
+    .ek-blog__heading{font-size:28px;}
+    .ek-blog__grid{grid-template-columns:1fr;}
+    .ek-blog__tag{padding:10px 14px;font-size:13px;}
+    .ek-blog__page-link,.ek-blog__page-current{padding:12px 10px;}
+  }
 </style>
 
 {% schema %}

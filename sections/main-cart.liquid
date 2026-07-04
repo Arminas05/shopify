@@ -45,15 +45,15 @@
                   {% endunless %}
                 </div>
               </td>
-              <td>{{ item.price | money }}</td>
-              <td>
+              <td class="ek-cart__price-cell">{{ item.price | money }}</td>
+              <td class="ek-cart__qty-cell">
                 <div class="ek-qty-stepper">
                   <button type="button" class="ek-qty-stepper__btn ek-qty-stepper__btn--minus" aria-label="Decrease quantity">−</button>
                   <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="ek-cart__qty ek-qty-stepper__input" inputmode="numeric">
                   <button type="button" class="ek-qty-stepper__btn ek-qty-stepper__btn--plus" aria-label="Increase quantity">+</button>
                 </div>
               </td>
-              <td>{{ item.line_price | money }}</td>
+              <td class="ek-cart__total-cell">{{ item.line_price | money }}</td>
               <td class="ek-cart__remove-cell">
                 <button type="submit" name="updates[{{ item.key }}]" value="0" class="ek-cart__remove" aria-label="Remove {{ item.product.title }} from cart">Remove</button>
               </td>
@@ -117,6 +117,27 @@
   .ek-cart__trust-badges{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:18px;font-family:Helvetica,Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#4a4a45;}
   .ek-cart__update{background:transparent;color:var(--ek-charcoal);border:1px solid var(--ek-charcoal);margin-right:12px;}
   .ek-cart__update,.ek-cart__checkout{cursor:pointer;}
+
+  @media (max-width:640px){
+    .ek-cart{padding:32px 16px 48px;}
+    .ek-cart__heading{font-size:26px;margin-bottom:20px;}
+    /* Table collapses into stacked line-item cards — no horizontal scroll. */
+    .ek-cart__table,.ek-cart__table tbody{display:block;width:100%;}
+    .ek-cart__table thead{display:none;}
+    .ek-cart__table tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;padding:16px 0;border-bottom:1px solid #f0ece2;}
+    .ek-cart__table td{display:block;padding:0;border:none;}
+    .ek-cart__product{grid-column:1 / -1;}
+    .ek-cart__price-cell{display:none;} /* line total below is enough on mobile */
+    .ek-cart__total-cell{font-weight:bold;text-align:right;}
+    .ek-cart__remove-cell{grid-column:1 / -1;text-align:left;}
+    .ek-cart__remove{padding:8px 0;}
+    /* Comfortable ~44px touch targets for the stepper */
+    .ek-qty-stepper__btn{width:42px;height:44px;font-size:18px;}
+    .ek-cart__qty.ek-qty-stepper__input{height:44px;font-size:16px;}
+    .ek-cart__summary{text-align:left;}
+    .ek-cart__trust-badges{justify-content:flex-start;}
+    .ek-cart__update,.ek-cart__checkout{display:block;width:100%;margin:0 0 12px;box-sizing:border-box;text-align:center;}
+  }
 </style>
 
 <script>

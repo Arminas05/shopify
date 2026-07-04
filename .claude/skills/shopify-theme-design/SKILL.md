@@ -520,3 +520,37 @@ scrub vs buffer sponge, a 20-minute self-care Sunday routine.
   published). **Any future new page-backed nav/footer link MUST be
   paired with an actual `pageCreate` call — a `templates/page.<handle>.json`
   file alone never creates the routable page.**
+
+- 2026-07-04 (mobile-responsiveness audit + fix pass, 375-414px target,
+  all layout/sections/snippets reviewed): Already fine and left alone —
+  every multi-column grid had a working mobile collapse (product page
+  2-col→1, footer 4→2→1, collection/search grids 2/3/4-up, blog grid,
+  problem-solution, pillars, related grids); header nav correctly hides
+  behind the hamburger ≤768px; cart drawer already `width:min(400px,100%)`;
+  hero heading already `clamp()`; sticky bar (z 20) / header (z 500) /
+  drawer (z 9999) never conflict (bottom vs top vs overlay). Fixed,
+  ordered by visibility: (1) main-cart.liquid table now becomes stacked
+  line-item cards ≤640px (grid on `tr`, thead hidden, unit-price cell
+  hidden, full-width Update/Checkout buttons) instead of a squeezed
+  5-column table; added `ek-cart__price-cell/qty-cell/total-cell` classes
+  to the tds for this. (2) Touch targets to ~44px: hamburger + header
+  cart icon (were ~34px), cart-drawer close (was bare 28px glyph) and
+  its 24px qty buttons →38px, product/cart qty steppers →44px tall, FAQ
+  `summary` padding moved onto the summary itself (tap area was one text
+  line), collection filter pills / blog tag pills / pagination links
+  enlarged on mobile. (3) iOS focus auto-zoom guard: all text inputs
+  <16px raised to 16px (contact form had NO font-size at all → ~13px
+  browser default; footer newsletter, 404 + search inputs, comment
+  fields, qty inputs). (4) sticky-add-to-cart: added
+  `body{padding-bottom:76px}` in its ≤768px block so the fixed bar no
+  longer covers page-bottom content, `env(safe-area-inset-bottom)`
+  padding (also on drawer footer), title ellipsis so long product names
+  can't push the button off-screen, button →~44px tall. (5) Desktop-
+  scaled padding/headings tightened ≤600px across featured-collection,
+  social-proof, bundle-upsell, problem-solution, trust-bar, about-us,
+  contact, 404, blog/article, page, list-collections (typ. 64px→40px,
+  24px side→16px, 30-36px h→24-28px); featured-collection grid forced
+  2-up on phones (auto-fit was collapsing to 1-up). (6) Global
+  `img{max-width:100%}` overflow guard in theme.liquid + `min-width:0`
+  on flex inputs. Only additive `@media` blocks — desktop CSS untouched.
+  All section `{% schema %}` + template JSON re-validated.
