@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://link.mcpmarket.com/mogenisarminas/elevenlabs/mcp"
+    }
+  }
+}
