@@ -16,7 +16,10 @@
      rėmelis su užrašu vietoj sugadintos paveikslėlio ikonos.
      Tvarkoma čia, o ne inline onerror atribute, kad CSP galėtų likti
      be 'unsafe-inline' script-src dalyje. */
-  document.querySelectorAll('.photo img').forEach(function (img) {
+  var photos = document.querySelectorAll('.photo img');
+  var photosFailed = 0;
+
+  photos.forEach(function (img) {
     var fail = function () {
       var fig = img.parentElement;
       if (!fig || fig.classList.contains('photo-empty')) return;
@@ -27,6 +30,20 @@
       note.textContent = 'Vieta nuotraukai: ' + img.getAttribute('src').split('/').pop();
       fig.appendChild(note);
       img.remove();
+
+      /* Jei nepavyko NĖ VIENA nuotrauka, visa įrodymų sekcija slepiama.
+         Keturi punktyriniai rėmeliai atrodo kaip sugedęs puslapis, o
+         įrodymų sekcija be įrodymų vis tiek nieko neparduoda. Įkėlus
+         bent vieną nuotrauką sekcija grįžta savaime. */
+      photosFailed++;
+      if (photosFailed === photos.length) {
+        var section = document.getElementById('irodymai');
+        if (section) section.hidden = true;
+        console.info(
+          'Nuotraukų nėra — įrodymų sekcija paslėpta. ' +
+          'Įkelkite failus į assets/img/ (žr. assets/img/README.md).'
+        );
+      }
     };
     img.addEventListener('error', fail);
     /* Jei paveikslėlis nepavyko dar prieš prisegant klausytoją. */

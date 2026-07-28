@@ -10,7 +10,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "renginiai-leads"
-database_id = "PAKEISTI-D1-DATABASE-ID"
+database_id = "4008592d-ac1d-40f2-b8a4-45b01090c27e"
 
 # Slaptus kintamuosius (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID,
 # TURNSTILE_SECRET, LEADS_TOKEN) į šį failą RAŠYTI NEGALIMA — jis yra git'e.
